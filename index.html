@@ -3,140 +3,740 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FitClub - Gestió d'Activitats</title>
-    <!-- Bootstrap 5 CSS i Bootstrap Icons -->
+    <title>FITCLUB · Portal Oficial del Soci</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Tipografies: Barlow Condensed (esportiva/impacte) + Plus Jakarta Sans (UI neta) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --fc-black: #0a0c0b;
+            --fc-dark: #141816;
+            --fc-charcoal: #1e2421;
+            --fc-white: #ffffff;
+            --fc-bg: #f3f5f4;
+            --fc-border: #dde3df;
+            --fc-muted: #5f6b64;
+            --fc-green: #19e66b;
+            --fc-green-hover: #12c95b;
+            --fc-green-dark: #0b8f3f;
+            --fc-green-soft: rgba(25, 230, 107, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background-color: #f4f6f9;
+            font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+            background-color: var(--fc-bg);
+            color: var(--fc-black);
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
-        .navbar-brand {
-            font-weight: 700;
-            letter-spacing: 0.5px;
+
+        main {
+            flex: 1 0 auto;
         }
-        .card-activitat {
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-            border: none;
-            border-radius: 0.75rem;
-        }
-        .card-activitat:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.08);
-        }
-        .auth-wrapper {
-            max-width: 460px;
-            margin: 3rem auto;
-        }
-        .badge-rol {
-            font-size: 0.75rem;
+
+        .font-display,
+        h1, h2, h3, .navbar-brand, .modal-title {
+            font-family: "Barlow Condensed", sans-serif;
             text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        /* ================= BARRA SUPERIOR CORPORATIVA ================= */
+        .top-club-bar {
+            background-color: var(--fc-green);
+            color: var(--fc-black);
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.42rem 0;
+        }
+
+        .top-club-bar .dot-sep {
+            opacity: 0.45;
+            margin: 0 0.55rem;
+        }
+
+        /* ================= NAVBAR PRINCIPAL ================= */
+        .navbar-fitclub {
+            background-color: var(--fc-black);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0.85rem 0;
+        }
+
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: "Barlow Condensed", sans-serif;
+            font-weight: 800;
+            font-style: italic;
+            font-size: 1.85rem;
+            line-height: 1;
+            letter-spacing: 0.04em;
+            color: var(--fc-white) !important;
+            text-decoration: none;
+        }
+
+        .brand-mark .brand-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background-color: var(--fc-green);
+            color: var(--fc-black);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            font-style: normal;
+        }
+
+        .brand-mark span.accent {
+            color: var(--fc-green);
+        }
+
+        .navbar-fitclub .nav-link {
+            color: rgba(255, 255, 255, 0.72) !important;
+            font-weight: 700;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.5rem 1rem !important;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .navbar-fitclub .nav-link:hover {
+            color: var(--fc-white) !important;
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .navbar-fitclub .nav-link.active {
+            background-color: var(--fc-green) !important;
+            color: var(--fc-black) !important;
+        }
+
+        .member-pill {
+            background-color: var(--fc-charcoal);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--fc-white);
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .badge-rol {
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.28em 0.6em;
+            border-radius: 999px;
+        }
+
+        .badge-rol-soci {
+            background-color: var(--fc-green);
+            color: var(--fc-black);
+        }
+
+        .badge-rol-admin {
+            background-color: var(--fc-white);
+            color: var(--fc-black);
+        }
+
+        /* ================= VISTA AUTH (SPLIT SCREEN GIMNÀS) ================= */
+        .auth-shell {
+            max-width: 1020px;
+            margin: 2rem auto 3rem;
+            background-color: var(--fc-white);
+            border-radius: 1.25rem;
+            overflow: hidden;
+            border: 1px solid var(--fc-border);
+            box-shadow: 0 24px 60px rgba(10, 12, 11, 0.12);
+        }
+
+        .auth-brand-panel {
+            background-color: var(--fc-black);
+            background-image:
+                radial-gradient(circle at 85% 15%, rgba(25, 230, 107, 0.24), transparent 48%),
+                repeating-linear-gradient(
+                    -45deg,
+                    rgba(255, 255, 255, 0.02) 0px,
+                    rgba(255, 255, 255, 0.02) 2px,
+                    transparent 2px,
+                    transparent 14px
+                );
+            color: var(--fc-white);
+            padding: 3rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .auth-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background-color: rgba(25, 230, 107, 0.14);
+            color: var(--fc-green);
+            border: 1px solid rgba(25, 230, 107, 0.35);
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            width: fit-content;
+        }
+
+        .auth-headline {
+            font-family: "Barlow Condensed", sans-serif;
+            font-weight: 800;
+            font-style: italic;
+            font-size: 3.1rem;
+            line-height: 0.96;
+            margin: 1.25rem 0 1rem;
+        }
+
+        .auth-headline span {
+            color: var(--fc-green);
+        }
+
+        .auth-perks {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0 2rem;
+        }
+
+        .auth-perks li {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.92rem;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .auth-perks i {
+            color: var(--fc-green);
+            font-size: 1.05rem;
+        }
+
+        .auth-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            padding-top: 1.25rem;
+        }
+
+        .auth-metric-val {
+            font-family: "Barlow Condensed", sans-serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--fc-green);
+            line-height: 1;
+        }
+
+        .auth-metric-label {
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.65);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-top: 0.25rem;
+        }
+
+        .auth-form-panel {
+            padding: 3rem 2.5rem;
+            background-color: var(--fc-white);
+        }
+
+        .auth-tabs {
+            background-color: var(--fc-bg);
+            padding: 0.35rem;
+            border-radius: 10px;
+            border: 1px solid var(--fc-border);
+        }
+
+        .auth-tabs .nav-link {
+            color: var(--fc-muted);
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border-radius: 7px;
+            padding: 0.6rem 1rem;
+        }
+
+        .auth-tabs .nav-link.active {
+            background-color: var(--fc-black);
+            color: var(--fc-green);
+        }
+
+        /* ================= HERO BANNER DASHBOARD ================= */
+        .club-hero {
+            background-color: var(--fc-black);
+            background-image:
+                radial-gradient(circle at 92% 20%, rgba(25, 230, 107, 0.22), transparent 42%),
+                linear-gradient(120deg, #0a0c0b 0%, #151b18 100%);
+            color: var(--fc-white);
+            border-radius: 1.15rem;
+            padding: 2rem 2.25rem;
+            margin-bottom: 1.75rem;
+            border-left: 5px solid var(--fc-green);
+            box-shadow: 0 14px 36px rgba(10, 12, 11, 0.14);
+        }
+
+        .club-hero h2 {
+            font-size: 2.35rem;
+            font-weight: 800;
+            font-style: italic;
+            line-height: 1;
+            margin-bottom: 0.4rem;
+        }
+
+        .club-hero h2 span {
+            color: var(--fc-green);
+        }
+
+        .hero-stat-box {
+            background-color: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.85rem;
+            padding: 0.85rem 1.1rem;
+            min-width: 115px;
+        }
+
+        .hero-stat-num {
+            font-family: "Barlow Condensed", sans-serif;
+            font-size: 1.9rem;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--fc-green);
+        }
+
+        .hero-stat-txt {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 0.2rem;
+        }
+
+        /* ================= BARRA DE FILTRES I ACCIONS ================= */
+        .toolbar-club {
+            background-color: var(--fc-white);
+            border: 1px solid var(--fc-border);
+            border-radius: 0.9rem;
+            padding: 0.9rem 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ================= TARGETES D'ACTIVITATS ================= */
+        .card-activitat {
+            background-color: var(--fc-white);
+            border: 1.5px solid var(--fc-border);
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card-activitat:hover {
+            transform: translateY(-4px);
+            border-color: var(--fc-black);
+            box-shadow: 0 16px 32px rgba(10, 12, 11, 0.1) !important;
+        }
+
+        .card-activitat-top {
+            background-color: var(--fc-black);
+            color: var(--fc-white);
+            padding: 0.85rem 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--fc-green);
+        }
+
+        .time-pill {
+            font-family: "Barlow Condensed", sans-serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: var(--fc-green);
+        }
+
+        .date-tag {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.82);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .card-activitat .card-title {
+            font-family: "Barlow Condensed", sans-serif;
+            font-size: 1.65rem;
+            font-weight: 800;
+            line-height: 1.05;
+            color: var(--fc-black);
+        }
+
+        .sala-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background-color: var(--fc-bg);
+            border: 1px solid var(--fc-border);
+            color: var(--fc-black);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.28rem 0.65rem;
+            border-radius: 6px;
+        }
+
+        .inscrit-chip {
+            background-color: var(--fc-green-soft);
+            color: var(--fc-green-dark);
+            border: 1px solid var(--fc-green);
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+        }
+
+        .progress {
+            background-color: #e6ebe8;
+            border-radius: 999px;
+            height: 8px;
+            overflow: hidden;
+        }
+
+        .progress-bar.bg-success {
+            background-color: var(--fc-green) !important;
+        }
+
+        /* ================= FORMULARIS I BOTONS ================= */
+        .form-label {
+            font-weight: 700;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--fc-dark);
+        }
+
+        .form-control {
+            border-radius: 8px;
+            border: 1.5px solid var(--fc-border);
+            padding: 0.65rem 0.9rem;
+            font-size: 0.94rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--fc-black);
+            box-shadow: 0 0 0 0.22rem var(--fc-green-soft);
+        }
+
+        .btn {
+            font-weight: 800;
+            font-size: 0.84rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 8px;
+            padding: 0.58rem 1.05rem;
+            transition: all 0.18s ease;
+        }
+
+        .btn-sm {
+            font-size: 0.76rem;
+            padding: 0.48rem 0.85rem;
+        }
+
+        .btn-fc-primary {
+            background-color: var(--fc-green);
+            border: 1.5px solid var(--fc-green);
+            color: var(--fc-black);
+        }
+
+        .btn-fc-primary:hover {
+            background-color: var(--fc-black);
+            border-color: var(--fc-black);
+            color: var(--fc-green);
+        }
+
+        .btn-fc-dark {
+            background-color: var(--fc-black);
+            border: 1.5px solid var(--fc-black);
+            color: var(--fc-white);
+        }
+
+        .btn-fc-dark:hover {
+            background-color: var(--fc-green);
+            border-color: var(--fc-green);
+            color: var(--fc-black);
+        }
+
+        .btn-fc-outline {
+            background-color: transparent;
+            border: 1.5px solid var(--fc-black);
+            color: var(--fc-black);
+        }
+
+        .btn-fc-outline:hover {
+            background-color: var(--fc-black);
+            color: var(--fc-green);
+        }
+
+        .btn-outline-light {
+            border-color: rgba(255, 255, 255, 0.3);
+            color: var(--fc-white);
+        }
+
+        .btn-outline-light:hover {
+            background-color: var(--fc-green);
+            border-color: var(--fc-green);
+            color: var(--fc-black);
+        }
+
+        /* ================= TAULES, MODALS I ALERTES ================= */
+        .table-club thead th {
+            background-color: var(--fc-black);
+            color: var(--fc-white);
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            border-bottom: 3px solid var(--fc-green);
+            padding: 0.9rem 1rem;
+        }
+
+        .table-club tbody td {
+            padding: 0.9rem 1rem;
+        }
+
+        .modal-content {
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 2px solid var(--fc-black);
+        }
+
+        .modal-header.bg-dark {
+            background-color: var(--fc-black) !important;
+            border-bottom: 3px solid var(--fc-green);
+        }
+
+        .alert {
+            border-radius: 10px;
+            font-weight: 600;
+            border-width: 1.5px;
+        }
+
+        .alert-success {
+            background-color: #eafdf1;
+            border-color: var(--fc-green);
+            color: #084d22;
+        }
+
+        /* ================= FOOTER OFICIAL ================= */
+        .footer-club {
+            background-color: var(--fc-black);
+            color: rgba(255, 255, 255, 0.7);
+            border-top: 3px solid var(--fc-green);
+            padding: 1.75rem 0;
+            margin-top: 3rem;
+            font-size: 0.84rem;
+        }
+
+        .footer-club strong {
+            color: var(--fc-white);
+        }
+
+        @media (max-width: 991.98px) {
+            .auth-brand-panel,
+            .auth-form-panel {
+                padding: 2rem 1.5rem;
+            }
+            .auth-headline {
+                font-size: 2.4rem;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- NAVBAR (visible només amb sessió iniciada) -->
-    <nav id="navbarApp" class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm d-none">
+    <!-- FRANJA SUPERIOR OFICIAL -->
+    <div class="top-club-bar">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <i class="bi bi-clock-fill me-1"></i> Obert cada dia 06:00 – 23:00
+                <span class="dot-sep">•</span>
+                Accés 365 dies
+            </div>
+            <div class="d-none d-sm-block">
+                <i class="bi bi-shield-check me-1"></i> Portal Oficial del Soci · FitClub
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR PRINCIPAL (visible només amb sessió iniciada) -->
+    <nav id="navbarApp" class="navbar navbar-expand-lg navbar-dark navbar-fitclub sticky-top d-none">
         <div class="container">
-            <a class="navbar-brand" href="#" id="brandLink">
-                <i class="bi bi-activity text-success me-1"></i> FitClub
+            <a class="brand-mark" href="#" id="brandLink">
+                <span class="brand-icon"><i class="bi bi-lightning-charge-fill"></i></span>
+                FIT<span class="accent">CLUB</span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="menuPrincipal">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <ul class="navbar-nav me-auto ms-lg-4 mb-2 mb-lg-0 gap-1">
                     <li class="nav-item">
                         <button class="nav-link active btn btn-link" id="navDashboard" type="button">
-                            <i class="bi bi-grid-fill me-1"></i> Activitats
+                            <i class="bi bi-grid-fill me-1"></i> Classes i Horaris
                         </button>
                     </li>
                     <li class="nav-item">
                         <button class="nav-link btn btn-link" id="navInscripcions" type="button">
-                            <i class="bi bi-calendar-check me-1"></i> Les meves inscripcions
+                            <i class="bi bi-calendar2-check-fill me-1"></i> Les meves reserves
                         </button>
                     </li>
                 </ul>
-                <div class="d-flex align-items-center gap-3">
-                    <span class="text-light small">
-                        <i class="bi bi-person-circle me-1"></i>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <div class="member-pill">
+                        <i class="bi bi-person-fill text-success"></i>
                         <strong id="usuariAlies"></strong>
-                        <span id="usuariRolBadge" class="badge badge-rol ms-1"></span>
-                    </span>
+                        <span id="usuariRolBadge" class="badge badge-rol"></span>
+                    </div>
                     <button id="btnLogout" class="btn btn-outline-light btn-sm" type="button">
-                        <i class="bi bi-box-arrow-right me-1"></i> Tancar sessió
+                        <i class="bi bi-box-arrow-right me-1"></i> Sortir
                     </button>
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- CONTENIDOR PRINCIPAL -->
+    <!-- CONTINGUT PRINCIPAL -->
     <main class="container py-4">
 
         <!-- ZONA D'ALERTES GLOBALS -->
         <div id="alertaContainer"></div>
 
         <!-- =========================================================
-             VISTA 1: LOGIN / REGISTRE (Pública - visible per defecte)
+             VISTA 1: LOGIN / REGISTRE (Split-screen estil cadena fitness)
         ========================================================== -->
-        <section id="vistaAuth" class="auth-wrapper">
-            <div class="text-center mb-4">
-                <h1 class="fw-bold text-dark">
-                    <i class="bi bi-activity text-success"></i> FitClub
-                </h1>
-                <p class="text-muted">Reserva les teves classes i gestiona la teva agenda esportiva</p>
-            </div>
+        <section id="vistaAuth" class="auth-shell">
+            <div class="row g-0">
+                <!-- Columna esquerra: Branding del gimnàs -->
+                <div class="col-lg-6">
+                    <div class="auth-brand-panel">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <span class="brand-mark">
+                                    <span class="brand-icon"><i class="bi bi-lightning-charge-fill"></i></span>
+                                    FIT<span class="accent">CLUB</span>
+                                </span>
+                                <span class="auth-kicker"><i class="bi bi-broadcast"></i> Club Actiu</span>
+                            </div>
 
-            <div class="card shadow-sm border-0 rounded-4">
-                <div class="card-header bg-white border-0 pt-3 px-4">
-                    <ul class="nav nav-pills nav-fill" id="authTabs" role="tablist">
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link active" id="tabLogin" type="button">Iniciar sessió</button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="tabRegistre" type="button">Registrar-se</button>
-                        </li>
-                    </ul>
+                            <h1 class="auth-headline">
+                                ENTRENA SENSE <span>LÍMITS.</span><br>
+                                RESERVA EN SEGONS.
+                            </h1>
+                            <p class="text-white-50 mb-0">
+                                Accedeix al teu espai de soci per consultar les classes dirigides, controlar les places disponibles i gestionar les teves reserves al moment.
+                            </p>
+
+                            <ul class="auth-perks">
+                                <li><i class="bi bi-check-circle-fill"></i> Spinning, Ioga, Boxa, Pilates i entrenament funcional</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Control d'aforament i places lliures en temps real</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Reserva i cancel·lació instantània des de qualsevol dispositiu</li>
+                            </ul>
+                        </div>
+
+                        <div class="auth-metrics">
+                            <div>
+                                <div class="auth-metric-val">+40</div>
+                                <div class="auth-metric-label">Classes / setmana</div>
+                            </div>
+                            <div>
+                                <div class="auth-metric-val">06–23H</div>
+                                <div class="auth-metric-label">Horari ampli</div>
+                            </div>
+                            <div>
+                                <div class="auth-metric-val">100%</div>
+                                <div class="auth-metric-label">Gestió online</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="card-body p-4">
-                    <!-- Formulari Login -->
-                    <form id="formLogin" novalidate>
-                        <div class="mb-3">
-                            <label for="loginUsuari" class="form-label">Àlies o correu electrònic</label>
-                            <input type="text" class="form-control" id="loginUsuari" placeholder="Ex: SOCI_01 o correu@exemple.com" required>
+                <!-- Columna dreta: Formularis d'accés -->
+                <div class="col-lg-6 d-flex align-items-center">
+                    <div class="auth-form-panel w-100">
+                        <div class="mb-4">
+                            <h2 class="fw-bold mb-1" style="font-size: 2rem;">Àrea de Socis</h2>
+                            <p class="text-muted small mb-0">Inicia sessió o crea el teu compte gratuït de soci.</p>
                         </div>
-                        <div class="mb-3">
-                            <label for="loginContrasenya" class="form-label">Contrasenya</label>
-                            <input type="password" class="form-control" id="loginContrasenya" placeholder="••••••••" required>
-                        </div>
-                        <button type="submit" class="btn btn-dark w-100 py-2">
-                            <i class="bi bi-box-arrow-in-right me-1"></i> Entrar
-                        </button>
-                    </form>
 
-                    <!-- Formulari Registre -->
-                    <form id="formRegistre" class="d-none" novalidate>
-                        <div class="mb-3">
-                            <label for="regAlies" class="form-label">Àlies</label>
-                            <input type="text" class="form-control" id="regAlies" maxlength="20" placeholder="Ex: NIL_FIT" required>
-                            <div class="form-text">Entre 3 i 20 caràcters (lletres, números o guió baix).</div>
-                        </div>
-                        <div class="mb-3">
-                            <label for="regCorreu" class="form-label">Correu electrònic</label>
-                            <input type="email" class="form-control" id="regCorreu" maxlength="100" placeholder="nom@correu.com" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="regContrasenya" class="form-label">Contrasenya</label>
-                            <input type="password" class="form-control" id="regContrasenya" minlength="8" placeholder="Mínim 8 caràcters" required>
-                        </div>
-                        <button type="submit" class="btn btn-success w-100 py-2">
-                            <i class="bi bi-person-plus me-1"></i> Crear compte de soci
-                        </button>
-                    </form>
+                        <ul class="nav nav-pills nav-fill auth-tabs mb-4" id="authTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="tabLogin" type="button">Iniciar sessió</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="tabRegistre" type="button">Fer-me soci</button>
+                            </li>
+                        </ul>
+
+                        <!-- Formulari Login -->
+                        <form id="formLogin" novalidate>
+                            <div class="mb-3">
+                                <label for="loginUsuari" class="form-label">Àlies o correu electrònic</label>
+                                <input type="text" class="form-control" id="loginUsuari" placeholder="Ex: SOCI_01 o nom@correu.com" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="loginContrasenya" class="form-label">Contrasenya</label>
+                                <input type="password" class="form-control" id="loginContrasenya" placeholder="••••••••" required>
+                            </div>
+                            <button type="submit" class="btn btn-fc-primary w-100 py-2">
+                                <i class="bi bi-box-arrow-in-right me-1"></i> Accedir al club
+                            </button>
+                        </form>
+
+                        <!-- Formulari Registre -->
+                        <form id="formRegistre" class="d-none" novalidate>
+                            <div class="mb-3">
+                                <label for="regAlies" class="form-label">Àlies de soci</label>
+                                <input type="text" class="form-control" id="regAlies" maxlength="20" placeholder="Ex: NIL_FIT" required>
+                                <div class="form-text">De 3 a 20 caràcters (lletres, números o guió baix).</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="regCorreu" class="form-label">Correu electrònic</label>
+                                <input type="email" class="form-control" id="regCorreu" maxlength="100" placeholder="nom@correu.com" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="regContrasenya" class="form-label">Contrasenya</label>
+                                <input type="password" class="form-control" id="regContrasenya" minlength="8" placeholder="Mínim 8 caràcters" required>
+                            </div>
+                            <button type="submit" class="btn btn-fc-dark w-100 py-2">
+                                <i class="bi bi-person-plus-fill me-1"></i> Crear compte de soci
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </section>
@@ -145,31 +745,62 @@
              VISTA 2: DASHBOARD D'ACTIVITATS
         ========================================================== -->
         <section id="vistaDashboard" class="d-none">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-                <div>
-                    <h2 class="fw-bold mb-0">Catàleg d'Activitats</h2>
-                    <p class="text-muted mb-0 small">Consulta horaris, places disponibles i inscriu-te</p>
+            <!-- Hero Banner del Soci -->
+            <div class="club-hero">
+                <div class="row align-items-center g-3">
+                    <div class="col-lg-7">
+                        <span class="auth-kicker mb-2"><i class="bi bi-fire"></i> Temporada 2026–2027</span>
+                        <h2>BENVINGUT/DA, <span id="bannerUsuariAlies">SOCI</span></h2>
+                        <p class="text-white-50 mb-0">
+                            Tria la teva pròxima classe dirigida i assegura la teva plaça abans que s'ompli l'aforament.
+                        </p>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="d-flex flex-wrap justify-content-lg-end gap-2">
+                            <div class="hero-stat-box">
+                                <div class="hero-stat-num" id="statActivitats">0</div>
+                                <div class="hero-stat-txt">Classes</div>
+                            </div>
+                            <div class="hero-stat-box">
+                                <div class="hero-stat-num" id="statPlacesLliures">0</div>
+                                <div class="hero-stat-txt">Places lliures</div>
+                            </div>
+                            <div class="hero-stat-box">
+                                <div class="hero-stat-num" id="statLesMeves">0</div>
+                                <div class="hero-stat-txt">Inscrit/a</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de filtres i botó crear (admin) -->
+            <div class="toolbar-club d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-dark text-white px-3 py-2" style="letter-spacing: 0.05em;">
+                        <i class="bi bi-calendar-week text-success me-1"></i> GRAELLA D'ACTIVITATS
+                    </span>
                 </div>
 
                 <div class="d-flex flex-wrap align-items-center gap-2">
-                    <!-- Filtre opcional per data -->
                     <div class="input-group input-group-sm" style="width: auto;">
-                        <span class="input-group-text bg-white"><i class="bi bi-calendar3"></i></span>
-                        <input type="date" id="filtreData" class="form-control" aria-label="Filtrar per data">
-                        <button id="btnFiltrarData" class="btn btn-outline-secondary" type="button">Filtrar</button>
-                        <button id="btnNetejarFiltre" class="btn btn-outline-secondary" type="button" title="Mostrar totes">
+                        <span class="input-group-text bg-dark text-white border-dark">
+                            <i class="bi bi-funnel-fill text-success"></i>
+                        </span>
+                        <input type="date" id="filtreData" class="form-control form-control-sm" aria-label="Filtrar per data">
+                        <button id="btnFiltrarData" class="btn btn-fc-dark btn-sm" type="button">Filtrar</button>
+                        <button id="btnNetejarFiltre" class="btn btn-fc-outline btn-sm" type="button" title="Mostrar totes">
                             <i class="bi bi-x-lg"></i>
                         </button>
                     </div>
 
-                    <!-- Botó crear activitat (només admin) -->
-                    <button id="btnObrirCrear" class="btn btn-success btn-sm d-none" type="button">
-                        <i class="bi bi-plus-circle me-1"></i> + Crear Nova Activitat
+                    <button id="btnObrirCrear" class="btn btn-fc-primary btn-sm d-none" type="button">
+                        <i class="bi bi-plus-circle-fill me-1"></i> + Nova Activitat
                     </button>
                 </div>
             </div>
 
-            <!-- Grid de targetes d'activitats -->
+            <!-- Grid de targetes -->
             <div id="gridActivitats" class="row g-4"></div>
         </section>
 
@@ -177,17 +808,20 @@
              VISTA 3: LES MEVES INSCRIPCIONS
         ========================================================== -->
         <section id="vistaInscripcions" class="d-none">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <div>
-                    <h2 class="fw-bold mb-0">Les meves inscripcions</h2>
-                    <p class="text-muted mb-0 small">Activitats on tens plaça reservada</p>
+            <div class="club-hero mb-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <div>
+                        <span class="auth-kicker mb-2"><i class="bi bi-bookmark-check-fill"></i> Agenda Personal</span>
+                        <h2 class="mb-1">LES MEVES <span>RESERVES</span></h2>
+                        <p class="text-white-50 mb-0">Consulta les classes on tens plaça confirmada o allibera-la si no hi pots assistir.</p>
+                    </div>
+                    <button id="btnTornarActivitats" class="btn btn-fc-primary" type="button">
+                        <i class="bi bi-arrow-left me-1"></i> Tornar a la graella
+                    </button>
                 </div>
-                <button id="btnTornarActivitats" class="btn btn-outline-dark btn-sm" type="button">
-                    <i class="bi bi-arrow-left me-1"></i> Veure totes les activitats
-                </button>
             </div>
 
-            <div class="card border-0 shadow-sm rounded-4">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
                 <div class="card-body p-0">
                     <div id="contenidorInscripcions" class="table-responsive"></div>
                 </div>
@@ -196,18 +830,43 @@
 
     </main>
 
+    <!-- FOOTER OFICIAL DEL GIMNÀS -->
+    <footer class="footer-club">
+        <div class="container">
+            <div class="row align-items-center g-3">
+                <div class="col-md-5">
+                    <span class="brand-mark" style="font-size: 1.45rem;">
+                        <span class="brand-icon" style="width: 28px; height: 28px; font-size: 0.95rem;">
+                            <i class="bi bi-lightning-charge-fill"></i>
+                        </span>
+                        FIT<span class="accent">CLUB</span>
+                    </span>
+                    <p class="mb-0 mt-1 small">Gimnasos urbans d'alt rendiment · Reserves i gestió d'aforament en directe.</p>
+                </div>
+                <div class="col-md-4 small">
+                    <div><strong>Horari del club:</strong> Dilluns a Diumenge, 06:00 – 23:00</div>
+                    <div><strong>Atenció al soci:</strong> suport@fitclub.cat</div>
+                </div>
+                <div class="col-md-3 text-md-end small">
+                    <div>© 2026 <strong>FITCLUB</strong></div>
+                    <div class="text-white-50">Portal del Soci · Fase II</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
     <!-- =========================================================
          MODAL 1: CREAR / EDITAR ACTIVITAT (Admin)
     ========================================================== -->
     <div class="modal fade" id="modalActivitat" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 shadow">
+            <div class="modal-content shadow">
                 <div class="modal-header bg-dark text-white">
                     <h5 class="modal-title" id="modalActivitatTitol">Crear Nova Activitat</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tancar"></button>
                 </div>
                 <form id="formActivitat" novalidate>
-                    <div class="modal-body">
+                    <div class="modal-body p-4">
                         <input type="hidden" id="actId">
 
                         <div class="mb-3">
@@ -237,14 +896,14 @@
                             </div>
                         </div>
 
-                        <div class="mb-2">
+                        <div class="mb-1">
                             <label for="actSala" class="form-label">Sala *</label>
                             <input type="text" class="form-control" id="actSala" maxlength="50" placeholder="Ex: Sala 1" required>
                         </div>
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel·lar</button>
-                        <button type="submit" class="btn btn-success" id="btnGuardarActivitat">Guardar</button>
+                    <div class="modal-footer bg-light">
+                        <button type="button" class="btn btn-fc-outline btn-sm" data-bs-dismiss="modal">Cancel·lar</button>
+                        <button type="submit" class="btn btn-fc-primary btn-sm" id="btnGuardarActivitat">Guardar</button>
                     </div>
                 </form>
             </div>
@@ -252,18 +911,18 @@
     </div>
 
     <!-- =========================================================
-         MODAL 2: VEURE INSCRITS D'UNA ACTIVITAT (Admin)
+         MODAL 2: VEURE INSCRITS (Admin)
     ========================================================== -->
     <div class="modal fade" id="modalInscrits" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content border-0 shadow">
+            <div class="modal-content shadow">
                 <div class="modal-header bg-dark text-white">
                     <h5 class="modal-title" id="modalInscritsTitol">Usuaris inscrits</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tancar"></button>
                 </div>
-                <div class="modal-body" id="modalInscritsCos"></div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tancar</button>
+                <div class="modal-body p-4" id="modalInscritsCos"></div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-fc-dark btn-sm" data-bs-dismiss="modal">Tancar</button>
                 </div>
             </div>
         </div>
@@ -274,36 +933,35 @@
     ========================================================== -->
     <div class="modal fade" id="modalConfirmarEliminacio" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 shadow">
+            <div class="modal-content shadow">
                 <div class="modal-header bg-danger text-white">
-                    <h5 class="modal-title"><i class="bi bi-exclamation-triangle me-1"></i> Eliminar activitat</h5>
+                    <h5 class="modal-title"><i class="bi bi-exclamation-triangle-fill me-1"></i> Eliminar activitat</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tancar"></button>
                 </div>
-                <div class="modal-body">
+                <div class="modal-body p-4">
                     <p class="mb-2">Segur que vols eliminar l'activitat <strong id="nomActivitatEliminar"></strong>?</p>
                     <p class="text-danger small mb-0">
-                        <i class="bi bi-info-circle me-1"></i>
+                        <i class="bi bi-info-circle-fill me-1"></i>
                         Aquesta acció és irreversible i eliminarà automàticament totes les inscripcions associades.
                     </p>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel·lar</button>
-                    <button type="button" class="btn btn-danger" id="btnConfirmarEliminar">Sí, eliminar</button>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-fc-outline btn-sm" data-bs-dismiss="modal">Cancel·lar</button>
+                    <button type="button" class="btn btn-danger btn-sm" id="btnConfirmarEliminar">Sí, eliminar</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Bootstrap 5 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
         // =============================================================
-        // 1. ESTAT GLOBAL I INSTÀNCIES DE MODALS
+        // 1. ESTAT GLOBAL I MODALS
         // =============================================================
         const estat = {
-            usuari: null, // { id, alies, rol }
-            vistaActual: 'dashboard', // 'dashboard' | 'inscripcions'
+            usuari: null,
+            vistaActual: "dashboard",
             idActivitatEliminar: null
         };
 
@@ -311,10 +969,10 @@
         let modalInscrits = null;
         let modalConfirmarEliminacio = null;
 
-        if (typeof bootstrap !== 'undefined') {
-            modalActivitat = new bootstrap.Modal(document.getElementById('modalActivitat'));
-            modalInscrits = new bootstrap.Modal(document.getElementById('modalInscrits'));
-            modalConfirmarEliminacio = new bootstrap.Modal(document.getElementById('modalConfirmarEliminacio'));
+        if (typeof bootstrap !== "undefined") {
+            modalActivitat = new bootstrap.Modal(document.getElementById("modalActivitat"));
+            modalInscrits = new bootstrap.Modal(document.getElementById("modalInscrits"));
+            modalConfirmarEliminacio = new bootstrap.Modal(document.getElementById("modalConfirmarEliminacio"));
         }
 
         // =============================================================
@@ -323,18 +981,16 @@
         function validarCampoObligatorio(valor) {
             return valor !== null &&
                    valor !== undefined &&
-                   String(valor).trim() !== '';
+                   String(valor).trim() !== "";
         }
 
         function validarAlias(alias) {
             const valor = String(alias).trim().toUpperCase();
-            const patron = /^[A-Z0-9_]{3,20}$/;
-            return patron.test(valor);
+            return /^[A-Z0-9_]{3,20}$/.test(valor);
         }
 
         function validarCorreo(correo) {
-            const patron = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            return patron.test(String(correo).trim());
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(correo).trim());
         }
 
         function validarContrasenya(contrasenya) {
@@ -342,12 +998,14 @@
         }
 
         function validarFecha(fecha) {
-            const patron = /^\d{4}-\d{2}-\d{2}$/;
-            if (!patron.test(String(fecha))) {
+            const text = String(fecha);
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) {
                 return false;
             }
-
-            const [anyo, mes, dia] = String(fecha).split('-').map(Number);
+            const parts = text.split("-").map(Number);
+            const anyo = parts[0];
+            const mes = parts[1];
+            const dia = parts[2];
             const fechaReal = new Date(Date.UTC(anyo, mes - 1, dia));
 
             return fechaReal.getUTCFullYear() === anyo &&
@@ -356,44 +1014,38 @@
         }
 
         function validarHora(hora) {
-            const patron = /^([01]\d|2[0-3]):[0-5]\d$/;
-            return patron.test(String(hora));
+            return /^([01]\d|2[0-3]):[0-5]\d$/.test(String(hora));
         }
 
         function validarOrdenHoras(horaInicio, horaFin) {
             if (!validarHora(horaInicio) || !validarHora(horaFin)) {
                 return false;
             }
-
-            const [hora1, minuto1] = String(horaInicio).split(':').map(Number);
-            const [hora2, minuto2] = String(horaFin).split(':').map(Number);
-
-            const inicio = hora1 * 60 + minuto1;
-            const fin = hora2 * 60 + minuto2;
-
-            return fin > inicio;
+            const h1 = String(horaInicio).split(":").map(Number);
+            const h2 = String(horaFin).split(":").map(Number);
+            return (h2[0] * 60 + h2[1]) > (h1[0] * 60 + h1[1]);
         }
 
         function validarPlazas(plazas) {
-            const texto = String(plazas).trim();
-            const numero = Number(texto);
-            return texto !== '' && Number.isInteger(numero) && numero > 0;
+            const text = String(plazas).trim();
+            const num = Number(text);
+            return text !== "" && Number.isInteger(num) && num > 0;
         }
 
         function validarFormularioRegistro(alies, correo, contrasenya) {
             if (!validarCampoObligatorio(alies) ||
                 !validarCampoObligatorio(correo) ||
                 !validarCampoObligatorio(contrasenya)) {
-                return 'Tots els camps són obligatoris.';
+                return "Tots els camps són obligatoris.";
             }
             if (!validarAlias(alies)) {
                 return "L'àlies ha de tenir entre 3 i 20 caràcters: lletres, números o guió baix.";
             }
             if (!validarCorreo(correo)) {
-                return 'El format del correu electrònic no és vàlid.';
+                return "El format del correu electrònic no és vàlid.";
             }
             if (!validarContrasenya(contrasenya)) {
-                return 'La contrasenya ha de tenir almenys 8 caràcters.';
+                return "La contrasenya ha de tenir almenys 8 caràcters.";
             }
             return null;
         }
@@ -404,15 +1056,15 @@
                 !validarCampoObligatorio(horaInicio) ||
                 !validarCampoObligatorio(plazas) ||
                 !validarCampoObligatorio(sala)) {
-                return 'Hi ha camps obligatoris sense completar.';
+                return "Hi ha camps obligatoris sense completar.";
             }
             if (!validarFecha(fecha)) {
-                return 'La data ha de tenir format YYYY-MM-DD i ser vàlida.';
+                return "La data ha de tenir format YYYY-MM-DD i ser vàlida.";
             }
             if (!validarHora(horaInicio)) {
                 return "L'hora d'inici ha de tenir format HH:MM.";
             }
-            if (horaFin !== null && String(horaFin).trim() !== '') {
+            if (horaFin !== null && String(horaFin).trim() !== "") {
                 if (!validarHora(horaFin)) {
                     return "L'hora de fi ha de tenir format HH:MM.";
                 }
@@ -421,88 +1073,92 @@
                 }
             }
             if (!validarPlazas(plazas)) {
-                return 'El nombre de places ha de ser un número enter superior a 0.';
+                return "El nombre de places ha de ser un número enter superior a 0.";
             }
             return null;
         }
 
         // =============================================================
-        // 3. UTILITATS (XSS, ALERTES, FORMAT D'HORES)
+        // 3. UTILITATS
         // =============================================================
         function escapeHtml(text) {
-            if (text === null || text === undefined) return '';
+            if (text === null || text === undefined) return "";
             return String(text)
-                .replace(/&/g, '&')
-                .replace(/</g, '<')
-                .replace(/>/g, '>')
-                .replace(/"/g, '"')
+                .replace(/&/g, "&")
+                .replace(/</g, "<")
+                .replace(/>/g, ">")
+                .replace(/"/g, """)
                 .replace(/'/g, "'");
         }
 
-        function mostrarAlerta(missatge, esExit = true) {
+        function mostrarAlerta(missatge, esExit) {
             if (!missatge) return;
-            const tipus = esExit ? 'alert-success' : 'alert-danger';
-            const icona = esExit ? 'bi-check-circle-fill' : 'bi-exclamation-octagon-fill';
-            const contenidor = document.getElementById('alertaContainer');
+            const exit = esExit !== false;
+            const tipus = exit ? "alert-success" : "alert-danger";
+            const icona = exit ? "bi-check-circle-fill" : "bi-exclamation-octagon-fill";
+            const contenidor = document.getElementById("alertaContainer");
 
-            contenidor.innerHTML = `
-                <div class="alert ${tipus} alert-dismissible fade show shadow-sm d-flex align-items-center" role="alert">
-                    <i class="bi ${icona} me-2"></i>
-                    <div>${escapeHtml(missatge)}</div>
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tancar"></button>
-                </div>
-            `;
+            contenidor.innerHTML =
+                '<div class="alert ' + tipus + ' alert-dismissible fade show shadow-sm d-flex align-items-center" role="alert">' +
+                '<i class="bi ' + icona + ' me-2"></i>' +
+                "<div>" + escapeHtml(missatge) + "</div>" +
+                '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tancar"></button>' +
+                "</div>";
         }
 
         function netejarAlerta() {
-            document.getElementById('alertaContainer').innerHTML = '';
+            document.getElementById("alertaContainer").innerHTML = "";
         }
 
         function formatarFranjaHoraria(horaInici, horaFi) {
-            const inici = horaInici ? String(horaInici).slice(0, 5) : '--:--';
-            if (horaFi !== null && horaFi !== undefined && String(horaFi).trim() !== '') {
-                return `${inici} - ${String(horaFi).slice(0, 5)}`;
+            const inici = horaInici ? String(horaInici).slice(0, 5) : "--:--";
+            if (horaFi !== null && horaFi !== undefined && String(horaFi).trim() !== "") {
+                return inici + " - " + String(horaFi).slice(0, 5);
             }
             return inici;
         }
 
         // =============================================================
-        // 4. HELPER DE PETICIONS FETCH A api.php
+        // 4. PETICIONS FETCH A api.php
         // =============================================================
-        async function peticioApi(accio, { metode = 'GET', dades = null, params = {} } = {}) {
-            const query = new URLSearchParams({ accio, ...params });
+        async function peticioApi(accio, opcionsConfig) {
+            const cfg = opcionsConfig || {};
+            const metode = cfg.metode || "GET";
+            const dades = cfg.dades || null;
+            const params = cfg.params || {};
+
+            const query = new URLSearchParams(Object.assign({ accio: accio }, params));
             const opcions = {
                 method: metode,
-                credentials: 'same-origin',
+                credentials: "same-origin",
                 headers: {}
             };
 
-            if (metode === 'POST' || metode === 'PUT' || metode === 'DELETE') {
-                opcions.headers['Content-Type'] = 'application/json';
-                opcions.body = JSON.stringify(dades ?? {});
+            if (metode === "POST" || metode === "PUT" || metode === "DELETE") {
+                opcions.headers["Content-Type"] = "application/json";
+                opcions.body = JSON.stringify(dades || {});
             }
 
             try {
-                const resposta = await fetch(`api.php?${query.toString()}`, opcions);
+                const resposta = await fetch("api.php?" + query.toString(), opcions);
                 const text = await resposta.text();
 
-                let json = null;
+                let json;
                 try {
                     json = JSON.parse(text);
-                } catch {
-                    json = { ok: false, missatge: 'Resposta no vàlida del servidor' };
+                } catch (err) {
+                    json = { ok: false, missatge: "Resposta no vàlida del servidor" };
                 }
 
-                // Gestió global de sessió caducada o no autoritzada (401)
-                if (resposta.status === 401 && accio !== 'login') {
+                if (resposta.status === 401 && accio !== "login") {
                     estat.usuari = null;
-                    mostrarVistaAuth();
-                    mostrarAlerta(json.missatge || 'Sessió caducada. Inicia sessió de nou.', false);
+                    mostrarVistaAuth(false);
+                    mostrarAlerta(json.missatge || "Sessió caducada. Inicia sessió de nou.", false);
                 }
 
-                return { status: resposta.status, ...json };
+                return Object.assign({ status: resposta.status }, json);
             } catch (error) {
-                mostrarAlerta('Error de connexió amb el servidor: ' + error.message, false);
+                mostrarAlerta("Error de connexió amb el servidor: " + error.message, false);
                 return { status: 0, ok: false, missatge: error.message };
             }
         }
@@ -510,75 +1166,76 @@
         // =============================================================
         // 5. CONTROL DE VISTES SPA
         // =============================================================
-        function mostrarVistaAuth(mostrarRegistre = false) {
-            document.getElementById('navbarApp').classList.add('d-none');
-            document.getElementById('vistaDashboard').classList.add('d-none');
-            document.getElementById('vistaInscripcions').classList.add('d-none');
-            document.getElementById('vistaAuth').classList.remove('d-none');
-            canviarPestanyaAuth(mostrarRegistre);
+        function mostrarVistaAuth(mostrarRegistre) {
+            document.getElementById("navbarApp").classList.add("d-none");
+            document.getElementById("vistaDashboard").classList.add("d-none");
+            document.getElementById("vistaInscripcions").classList.add("d-none");
+            document.getElementById("vistaAuth").classList.remove("d-none");
+            canviarPestanyaAuth(Boolean(mostrarRegistre));
         }
 
         function canviarPestanyaAuth(esRegistre) {
-            document.getElementById('tabLogin').classList.toggle('active', !esRegistre);
-            document.getElementById('tabRegistre').classList.toggle('active', esRegistre);
-            document.getElementById('formLogin').classList.toggle('d-none', esRegistre);
-            document.getElementById('formRegistre').classList.toggle('d-none', !esRegistre);
+            document.getElementById("tabLogin").classList.toggle("active", !esRegistre);
+            document.getElementById("tabRegistre").classList.toggle("active", esRegistre);
+            document.getElementById("formLogin").classList.toggle("d-none", esRegistre);
+            document.getElementById("formRegistre").classList.toggle("d-none", !esRegistre);
         }
 
         function actualitzarNavbar() {
-            const esAdmin = estat.usuari?.rol === 'admin';
-            document.getElementById('navbarApp').classList.remove('d-none');
-            document.getElementById('usuariAlies').textContent = estat.usuari.alies;
+            const esAdmin = estat.usuari && estat.usuari.rol === "admin";
+            document.getElementById("navbarApp").classList.remove("d-none");
+            document.getElementById("usuariAlies").textContent = estat.usuari.alies;
+            document.getElementById("bannerUsuariAlies").textContent = estat.usuari.alies;
 
-            const badge = document.getElementById('usuariRolBadge');
+            const badge = document.getElementById("usuariRolBadge");
             badge.textContent = estat.usuari.rol;
-            badge.className = `badge badge-rol ms-1 ${esAdmin ? 'bg-warning text-dark' : 'bg-info text-dark'}`;
+            badge.className = "badge badge-rol " + (esAdmin ? "badge-rol-admin" : "badge-rol-soci");
 
-            document.getElementById('btnObrirCrear').classList.toggle('d-none', !esAdmin);
+            document.getElementById("btnObrirCrear").classList.toggle("d-none", !esAdmin);
         }
 
         async function mostrarDashboard() {
-            estat.vistaActual = 'dashboard';
+            estat.vistaActual = "dashboard";
             actualitzarNavbar();
 
-            document.getElementById('vistaAuth').classList.add('d-none');
-            document.getElementById('vistaInscripcions').classList.add('d-none');
-            document.getElementById('vistaDashboard').classList.remove('d-none');
+            document.getElementById("vistaAuth").classList.add("d-none");
+            document.getElementById("vistaInscripcions").classList.add("d-none");
+            document.getElementById("vistaDashboard").classList.remove("d-none");
 
-            document.getElementById('navDashboard').classList.add('active');
-            document.getElementById('navInscripcions').classList.remove('active');
+            document.getElementById("navDashboard").classList.add("active");
+            document.getElementById("navInscripcions").classList.remove("active");
 
             await carregarActivitats();
         }
 
         async function mostrarInscripcions() {
-            estat.vistaActual = 'inscripcions';
+            estat.vistaActual = "inscripcions";
             actualitzarNavbar();
 
-            document.getElementById('vistaAuth').classList.add('d-none');
-            document.getElementById('vistaDashboard').classList.add('d-none');
-            document.getElementById('vistaInscripcions').classList.remove('d-none');
+            document.getElementById("vistaAuth").classList.add("d-none");
+            document.getElementById("vistaDashboard").classList.add("d-none");
+            document.getElementById("vistaInscripcions").classList.remove("d-none");
 
-            document.getElementById('navDashboard').classList.remove('active');
-            document.getElementById('navInscripcions').classList.add('active');
+            document.getElementById("navDashboard").classList.remove("active");
+            document.getElementById("navInscripcions").classList.add("active");
 
             await carregarLesMevesInscripcions();
         }
 
         // =============================================================
-        // 6. AUTENTICACIÓ (SESSIÓ, LOGIN, REGISTRE, LOGOUT)
+        // 6. AUTENTICACIÓ
         // =============================================================
         async function comprovarSessio() {
-            if (window.location.protocol === 'file:') {
+            if (window.location.protocol === "file:") {
                 mostrarVistaAuth(false);
                 mostrarAlerta(
-                    "Estàs obrint index.html directament des de l'ordinador (file://). Per connectar amb api.php, obre'l des d'un servidor PHP (XAMPP/Laragon o InfinityFree).",
+                    "Estàs obrint index.html des de l'ordinador (file://). Per connectar amb api.php, obre'l des d'un servidor PHP (XAMPP o InfinityFree).",
                     false
                 );
                 return;
             }
 
-            const res = await peticioApi('sessio', { metode: 'GET' });
+            const res = await peticioApi("sessio", { metode: "GET" });
             if (res.ok && res.logat) {
                 estat.usuari = { id: res.id, alies: res.alies, rol: res.rol };
                 await mostrarDashboard();
@@ -588,40 +1245,40 @@
             }
         }
 
-        document.getElementById('formLogin').addEventListener('submit', async (e) => {
+        document.getElementById("formLogin").addEventListener("submit", async function (e) {
             e.preventDefault();
             netejarAlerta();
 
-            const usuari = document.getElementById('loginUsuari').value.trim();
-            const contrasenya = document.getElementById('loginContrasenya').value;
+            const usuari = document.getElementById("loginUsuari").value.trim();
+            const contrasenya = document.getElementById("loginContrasenya").value;
 
             if (!validarCampoObligatorio(usuari) || !validarCampoObligatorio(contrasenya)) {
-                mostrarAlerta('Cal introduir usuari i contrasenya.', false);
+                mostrarAlerta("Cal introduir usuari i contrasenya.", false);
                 return;
             }
 
-            const res = await peticioApi('login', {
-                metode: 'POST',
-                dades: { usuari, contrasenya }
+            const res = await peticioApi("login", {
+                metode: "POST",
+                dades: { usuari: usuari, contrasenya: contrasenya }
             });
 
             if (res.ok) {
                 estat.usuari = { id: res.id, alies: res.alies, rol: res.rol };
                 e.target.reset();
-                mostrarAlerta(`Benvingut/da, ${res.alies}!`, true);
+                mostrarAlerta("Benvingut/da al club, " + res.alies + "!", true);
                 await mostrarDashboard();
             } else {
                 mostrarAlerta(res.missatge || "No s'ha pogut iniciar sessió.", false);
             }
         });
 
-        document.getElementById('formRegistre').addEventListener('submit', async (e) => {
+        document.getElementById("formRegistre").addEventListener("submit", async function (e) {
             e.preventDefault();
             netejarAlerta();
 
-            const alies = document.getElementById('regAlies').value.trim();
-            const correu = document.getElementById('regCorreu').value.trim();
-            const contrasenya = document.getElementById('regContrasenya').value;
+            const alies = document.getElementById("regAlies").value.trim();
+            const correu = document.getElementById("regCorreu").value.trim();
+            const contrasenya = document.getElementById("regContrasenya").value;
 
             const errorValidacio = validarFormularioRegistro(alies, correu, contrasenya);
             if (errorValidacio) {
@@ -629,26 +1286,26 @@
                 return;
             }
 
-            const res = await peticioApi('registre', {
-                metode: 'POST',
-                dades: { alies, correu, contrasenya }
+            const res = await peticioApi("registre", {
+                metode: "POST",
+                dades: { alies: alies, correu: correu, contrasenya: contrasenya }
             });
 
             if (res.ok) {
                 e.target.reset();
                 canviarPestanyaAuth(false);
-                document.getElementById('loginUsuari').value = alies.toUpperCase();
-                mostrarAlerta(res.missatge || 'Compte creat correctament. Ja pots iniciar sessió.', true);
+                document.getElementById("loginUsuari").value = alies.toUpperCase();
+                mostrarAlerta(res.missatge || "Compte creat correctament. Ja pots iniciar sessió.", true);
             } else {
-                mostrarAlerta(res.missatge || 'Error en crear el compte.', false);
+                mostrarAlerta(res.missatge || "Error en crear el compte.", false);
             }
         });
 
-        document.getElementById('btnLogout').addEventListener('click', async () => {
+        document.getElementById("btnLogout").addEventListener("click", async function () {
             netejarAlerta();
-            const res = await peticioApi('logout', { metode: 'POST', dades: {} });
+            const res = await peticioApi("logout", { metode: "POST", dades: {} });
             estat.usuari = null;
-            document.getElementById('filtreData').value = '';
+            document.getElementById("filtreData").value = "";
             mostrarVistaAuth(false);
             if (res.missatge) {
                 mostrarAlerta(res.missatge, res.ok);
@@ -659,27 +1316,25 @@
         // 7. ACTIVITATS I INSCRIPCIONS (DASHBOARD)
         // =============================================================
         async function carregarActivitats() {
-            const dataFiltre = document.getElementById('filtreData').value.trim();
-            if (dataFiltre !== '' && !validarFecha(dataFiltre)) {
-                mostrarAlerta('La data del filtre ha de tenir format YYYY-MM-DD i ser vàlida.', false);
+            const dataFiltre = document.getElementById("filtreData").value.trim();
+            if (dataFiltre !== "" && !validarFecha(dataFiltre)) {
+                mostrarAlerta("La data del filtre ha de tenir format YYYY-MM-DD i ser vàlida.", false);
                 return;
             }
 
-            const grid = document.getElementById('gridActivitats');
-            grid.innerHTML = `
-                <div class="col-12 text-center py-5 text-muted">
-                    <div class="spinner-border spinner-border-sm me-2" role="status"></div>
-                    Carregant activitats...
-                </div>
-            `;
+            const grid = document.getElementById("gridActivitats");
+            grid.innerHTML =
+                '<div class="col-12 text-center py-5 text-muted">' +
+                '<div class="spinner-border spinner-border-sm me-2" role="status"></div>' +
+                "Carregant graella d'activitats...</div>";
 
             const params = dataFiltre ? { data: dataFiltre } : {};
-            const res = await peticioApi('llistar_activitats', { metode: 'GET', params });
+            const res = await peticioApi("llistar_activitats", { metode: "GET", params: params });
 
             if (!res.ok) {
-                grid.innerHTML = '';
+                grid.innerHTML = "";
                 if (res.status !== 401) {
-                    mostrarAlerta(res.missatge || 'Error en carregar les activitats.', false);
+                    mostrarAlerta(res.missatge || "Error en carregar les activitats.", false);
                 }
                 return;
             }
@@ -688,125 +1343,136 @@
         }
 
         function pintarActivitats(activitats) {
-            const grid = document.getElementById('gridActivitats');
-            const esAdmin = estat.usuari?.rol === 'admin';
+            const grid = document.getElementById("gridActivitats");
+            const esAdmin = estat.usuari && estat.usuari.rol === "admin";
+
+            // Actualitza comptadors del banner superior
+            let totalLliures = 0;
+            let totalInscrit = 0;
+            for (let k = 0; k < activitats.length; k++) {
+                totalLliures += Number(activitats[k].places_lliures || 0);
+                if (activitats[k].inscrit) totalInscrit++;
+            }
+            document.getElementById("statActivitats").textContent = activitats.length;
+            document.getElementById("statPlacesLliures").textContent = totalLliures;
+            document.getElementById("statLesMeves").textContent = totalInscrit;
 
             if (activitats.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-12">
-                        <div class="alert alert-secondary text-center mb-0">
-                            <i class="bi bi-calendar-x me-1"></i>
-                            No s'han trobat activitats disponibles.
-                        </div>
-                    </div>
-                `;
+                grid.innerHTML =
+                    '<div class="col-12"><div class="alert alert-secondary text-center mb-0">' +
+                    '<i class="bi bi-calendar-x me-1"></i> ' +
+                    "No s'han trobat activitats disponibles per a aquesta selecció." +
+                    "</div></div>";
                 return;
             }
 
-            grid.innerHTML = activitats.map((act) => {
+            let html = "";
+            for (let i = 0; i < activitats.length; i++) {
+                const act = activitats[i];
                 const percentatge = act.places_maximes > 0
                     ? Math.min(100, Math.round((act.places_ocupades / act.places_maximes) * 100))
                     : 100;
                 const barraColor = act.places_lliures === 0
-                    ? 'bg-danger'
-                    : (percentatge >= 75 ? 'bg-warning' : 'bg-success');
+                    ? "bg-danger"
+                    : (percentatge >= 75 ? "bg-warning" : "bg-success");
 
-                let botoInscripcio = '';
+                let botoInscripcio = "";
                 if (act.inscrit) {
-                    botoInscripcio = `
-                        <button class="btn btn-outline-danger btn-sm w-100"
-                            onclick="cancellarInscripcio(${act.inscripcio_id}, ${act.id})">
-                            <i class="bi bi-x-circle me-1"></i> Cancel·lar inscripció
-                        </button>
-                    `;
+                    botoInscripcio =
+                        '<button type="button" class="btn btn-outline-danger btn-sm w-100" ' +
+                        'data-action="cancellar" data-inscripcio-id="' + act.inscripcio_id + '" data-activitat-id="' + act.id + '">' +
+                        '<i class="bi bi-x-circle-fill me-1"></i> Cancel·lar reserva</button>';
                 } else if (act.places_lliures > 0) {
-                    botoInscripcio = `
-                        <button class="btn btn-primary btn-sm w-100"
-                            onclick="inscriureActivitat(${act.id})">
-                            <i class="bi bi-check2-circle me-1"></i> Inscriure'm
-                        </button>
-                    `;
+                    botoInscripcio =
+                        '<button type="button" class="btn btn-fc-primary btn-sm w-100" ' +
+                        'data-action="inscriure" data-activitat-id="' + act.id + '">' +
+                        '<i class="bi bi-check-circle-fill me-1"></i> ' + "Inscriure'm ara</button>";
                 } else {
-                    botoInscripcio = `
-                        <button class="btn btn-secondary btn-sm w-100" disabled>
-                            <i class="bi bi-lock-fill me-1"></i> Aforament complet
-                        </button>
-                    `;
+                    botoInscripcio =
+                        '<button type="button" class="btn btn-secondary btn-sm w-100" disabled>' +
+                        '<i class="bi bi-lock-fill me-1"></i> Aforament complet</button>';
                 }
 
-                const botonsAdmin = esAdmin ? `
-                    <div class="d-flex gap-2 mt-2 pt-2 border-top">
-                        <button class="btn btn-outline-info btn-sm flex-fill"
-                            onclick="veureInscrits(${act.id}, '${escapeHtml(act.nom_activitat).replace(/'/g, "\\'")}')">
-                            <i class="bi bi-people"></i> Inscrits
-                        </button>
-                        <button class="btn btn-outline-warning btn-sm flex-fill"
-                            onclick="obrirModalEditar(${act.id})">
-                            <i class="bi bi-pencil"></i> Editar
-                        </button>
-                        <button class="btn btn-outline-danger btn-sm flex-fill"
-                            onclick="confirmarEliminar(${act.id}, '${escapeHtml(act.nom_activitat).replace(/'/g, "\\'")}')">
-                            <i class="bi bi-trash"></i> Eliminar
-                        </button>
-                    </div>
-                ` : '';
+                let botonsAdmin = "";
+                if (esAdmin) {
+                    botonsAdmin =
+                        '<div class="d-flex gap-2 mt-2 pt-2 border-top">' +
+                        '<button type="button" class="btn btn-fc-outline btn-sm flex-fill" data-action="inscrits" data-activitat-id="' + act.id + '" data-nom="' + escapeHtml(act.nom_activitat) + '">' +
+                        '<i class="bi bi-people-fill"></i> Inscrits</button>' +
+                        '<button type="button" class="btn btn-fc-dark btn-sm flex-fill" data-action="editar" data-activitat-id="' + act.id + '">' +
+                        '<i class="bi bi-pencil-fill"></i> Editar</button>' +
+                        '<button type="button" class="btn btn-outline-danger btn-sm flex-fill" data-action="eliminar" data-activitat-id="' + act.id + '" data-nom="' + escapeHtml(act.nom_activitat) + '">' +
+                        '<i class="bi bi-trash-fill"></i></button>' +
+                        "</div>";
+                }
 
-                return `
-                    <div class="col-md-6 col-lg-4">
-                        <div class="card card-activitat shadow-sm h-100">
-                            <div class="card-body d-flex flex-column">
-                                <div class="d-flex justify-content-between align-items-start mb-2">
-                                    <h5 class="card-title fw-bold mb-0">${escapeHtml(act.nom_activitat)}</h5>
-                                    ${act.inscrit ? '<span class="badge bg-success-subtle text-success border border-success-subtle">Inscrit/a</span>' : ''}
-                                </div>
+                const badgeInscrit = act.inscrit
+                    ? '<span class="inscrit-chip"><i class="bi bi-check2 me-1"></i>Reservada</span>'
+                    : "";
+                const textLliuresClass = act.places_lliures === 0
+                    ? "text-danger fw-bold"
+                    : "fw-bold";
+                const textLliuresStyle = act.places_lliures === 0 ? "" : ' style="color: var(--fc-green-dark);"';
 
-                                <ul class="list-unstyled small text-muted mb-3">
-                                    <li class="mb-1">
-                                        <i class="bi bi-calendar-event me-2 text-dark"></i>
-                                        ${escapeHtml(act.data_activitat)}
-                                    </li>
-                                    <li class="mb-1">
-                                        <i class="bi bi-clock me-2 text-dark"></i>
-                                        ${escapeHtml(formatarFranjaHoraria(act.hora_inici, act.hora_fi))}
-                                    </li>
-                                    <li>
-                                        <i class="bi bi-geo-alt me-2 text-dark"></i>
-                                        ${escapeHtml(act.sala)}
-                                    </li>
-                                </ul>
+                html +=
+                    '<div class="col-md-6 col-lg-4">' +
+                    '<div class="card card-activitat shadow-sm h-100">' +
+                    '<div class="card-activitat-top">' +
+                    '<span class="time-pill"><i class="bi bi-clock-fill me-1"></i>' + escapeHtml(formatarFranjaHoraria(act.hora_inici, act.hora_fi)) + "</span>" +
+                    '<span class="date-tag"><i class="bi bi-calendar-event me-1"></i>' + escapeHtml(act.data_activitat) + "</span>" +
+                    "</div>" +
+                    '<div class="card-body d-flex flex-column p-4">' +
+                    '<div class="d-flex justify-content-between align-items-start gap-2 mb-2">' +
+                    '<h5 class="card-title mb-0">' + escapeHtml(act.nom_activitat) + "</h5>" +
+                    badgeInscrit +
+                    "</div>" +
+                    '<div class="mb-3">' +
+                    '<span class="sala-chip"><i class="bi bi-geo-alt-fill text-success"></i>' + escapeHtml(act.sala) + "</span>" +
+                    "</div>" +
+                    '<div class="mt-auto">' +
+                    '<div class="d-flex justify-content-between small mb-1">' +
+                    "<span>Ocupació: <strong>" + act.places_ocupades + " / " + act.places_maximes + "</strong></span>" +
+                    '<span class="' + textLliuresClass + '"' + textLliuresStyle + ">" + act.places_lliures + " places lliures</span>" +
+                    "</div>" +
+                    '<div class="progress mb-3">' +
+                    '<div class="progress-bar ' + barraColor + '" role="progressbar" style="width: ' + percentatge + '%"></div>' +
+                    "</div>" +
+                    botoInscripcio +
+                    botonsAdmin +
+                    "</div></div></div></div>";
+            }
 
-                                <!-- Comptador de places -->
-                                <div class="mt-auto">
-                                    <div class="d-flex justify-content-between small mb-1">
-                                        <span>Places: <strong>${act.places_ocupades} / ${act.places_maximes}</strong></span>
-                                        <span class="${act.places_lliures === 0 ? 'text-danger fw-semibold' : 'text-success fw-semibold'}">
-                                            ${act.places_lliures} lliures
-                                        </span>
-                                    </div>
-                                    <div class="progress mb-3" style="height: 8px;">
-                                        <div class="progress-bar ${barraColor}" role="progressbar"
-                                             style="width: ${percentatge}%"
-                                             aria-valuenow="${percentatge}" aria-valuemin="0" aria-valuemax="100">
-                                        </div>
-                                    </div>
-
-                                    ${botoInscripcio}
-                                    ${botonsAdmin}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+            grid.innerHTML = html;
         }
+
+        document.getElementById("gridActivitats").addEventListener("click", function (e) {
+            const btn = e.target.closest("button[data-action]");
+            if (!btn) return;
+
+            const action = btn.getAttribute("data-action");
+            const activitatId = parseInt(btn.getAttribute("data-activitat-id"), 10);
+            const inscripcioId = parseInt(btn.getAttribute("data-inscripcio-id"), 10);
+            const nom = btn.getAttribute("data-nom") || "";
+
+            if (action === "inscriure") {
+                inscriureActivitat(activitatId);
+            } else if (action === "cancellar") {
+                cancellarInscripcio(inscripcioId, activitatId);
+            } else if (action === "inscrits") {
+                veureInscrits(activitatId, nom);
+            } else if (action === "editar") {
+                obrirModalEditar(activitatId);
+            } else if (action === "eliminar") {
+                confirmarEliminar(activitatId, nom);
+            }
+        });
 
         async function inscriureActivitat(activitatId) {
             netejarAlerta();
-            const res = await peticioApi('inscriure', {
-                metode: 'POST',
+            const res = await peticioApi("inscriure", {
+                metode: "POST",
                 dades: { activitat_id: activitatId }
             });
-
             if (res.missatge) {
                 mostrarAlerta(res.missatge, res.ok);
             }
@@ -815,19 +1481,18 @@
             }
         }
 
-        async function cancellarInscripcio(inscripcioId, activitatId = null) {
+        async function cancellarInscripcio(inscripcioId, activitatId) {
             netejarAlerta();
             const dades = inscripcioId ? { inscripcio_id: inscripcioId } : { activitat_id: activitatId };
-            const res = await peticioApi('cancellar_inscripcio', {
-                metode: 'POST',
-                dades
+            const res = await peticioApi("cancellar_inscripcio", {
+                metode: "POST",
+                dades: dades
             });
-
             if (res.missatge) {
                 mostrarAlerta(res.missatge, res.ok);
             }
             if (res.ok) {
-                if (estat.vistaActual === 'inscripcions') {
+                if (estat.vistaActual === "inscripcions") {
                     await carregarLesMevesInscripcions();
                 } else {
                     await carregarActivitats();
@@ -836,86 +1501,81 @@
         }
 
         // =============================================================
-        // 8. VISTA LES MEVES INSCRIPCIONS
+        // 8. LES MEVES INSCRIPCIONS
         // =============================================================
         async function carregarLesMevesInscripcions() {
-            const contenidor = document.getElementById('contenidorInscripcions');
-            contenidor.innerHTML = `
-                <div class="text-center py-5 text-muted">
-                    <div class="spinner-border spinner-border-sm me-2" role="status"></div>
-                    Carregant les teves inscripcions...
-                </div>
-            `;
+            const contenidor = document.getElementById("contenidorInscripcions");
+            contenidor.innerHTML =
+                '<div class="text-center py-5 text-muted">' +
+                '<div class="spinner-border spinner-border-sm me-2" role="status"></div>' +
+                "Carregant les teves reserves...</div>";
 
-            const res = await peticioApi('les_meves_inscripcions', { metode: 'GET' });
+            const res = await peticioApi("les_meves_inscripcions", { metode: "GET" });
             if (!res.ok) {
-                contenidor.innerHTML = '';
+                contenidor.innerHTML = "";
                 if (res.status !== 401) {
-                    mostrarAlerta(res.missatge || 'Error en carregar les inscripcions.', false);
+                    mostrarAlerta(res.missatge || "Error en carregar les inscripcions.", false);
                 }
                 return;
             }
 
             const llista = res.inscripcions || [];
             if (llista.length === 0) {
-                contenidor.innerHTML = `
-                    <div class="p-4 text-center text-muted">
-                        <i class="bi bi-calendar2-minus fs-3 d-block mb-2"></i>
-                        Encara no estàs inscrit/a a cap activitat.
-                    </div>
-                `;
+                contenidor.innerHTML =
+                    '<div class="p-5 text-center text-muted">' +
+                    '<i class="bi bi-calendar2-minus fs-2 d-block mb-2 text-dark"></i>' +
+                    "Encara no tens cap classe reservada. Torna a la graella per apuntar-t'hi!</div>";
                 return;
             }
 
-            contenidor.innerHTML = `
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
-                        <tr>
-                            <th>Activitat</th>
-                            <th>Data</th>
-                            <th>Horari</th>
-                            <th>Sala</th>
-                            <th>Data inscripció</th>
-                            <th class="text-end">Acció</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        ${llista.map((ins) => `
-                            <tr>
-                                <td class="fw-semibold">${escapeHtml(ins.nom_activitat)}</td>
-                                <td>${escapeHtml(ins.data_activitat)}</td>
-                                <td>${escapeHtml(formatarFranjaHoraria(ins.hora_inici, ins.hora_fi))}</td>
-                                <td>${escapeHtml(ins.sala)}</td>
-                                <td class="small text-muted">${escapeHtml(ins.data_inscripcio)}</td>
-                                <td class="text-end">
-                                    <button class="btn btn-outline-danger btn-sm"
-                                        onclick="cancellarInscripcio(${ins.inscripcio_id}, ${ins.activitat_id})">
-                                        <i class="bi bi-x-circle me-1"></i> Cancel·lar
-                                    </button>
-                                </td>
-                            </tr>
-                        `).join('')}
-                    </tbody>
-                </table>
-            `;
+            let rows = "";
+            for (let i = 0; i < llista.length; i++) {
+                const ins = llista[i];
+                rows +=
+                    "<tr>" +
+                    '<td class="fw-bold">' + escapeHtml(ins.nom_activitat) + "</td>" +
+                    "<td>" + escapeHtml(ins.data_activitat) + "</td>" +
+                    '<td><span class="badge bg-dark text-white">' + escapeHtml(formatarFranjaHoraria(ins.hora_inici, ins.hora_fi)) + "</span></td>" +
+                    "<td>" + escapeHtml(ins.sala) + "</td>" +
+                    '<td class="small text-muted">' + escapeHtml(ins.data_inscripcio) + "</td>" +
+                    '<td class="text-end">' +
+                    '<button type="button" class="btn btn-outline-danger btn-sm" ' +
+                    'data-action="cancellar" data-inscripcio-id="' + ins.inscripcio_id + '" data-activitat-id="' + ins.activitat_id + '">' +
+                    '<i class="bi bi-x-circle me-1"></i> Cancel·lar</button></td>' +
+                    "</tr>";
+            }
+
+            contenidor.innerHTML =
+                '<table class="table table-hover table-club align-middle mb-0">' +
+                "<thead><tr>" +
+                "<th>Classe</th><th>Data</th><th>Horari</th><th>Sala</th><th>Reservat el</th><th class='text-end'>Acció</th>" +
+                "</tr></thead><tbody>" + rows + "</tbody></table>";
         }
 
+        document.getElementById("contenidorInscripcions").addEventListener("click", function (e) {
+            const btn = e.target.closest('button[data-action="cancellar"]');
+            if (!btn) return;
+            const inscripcioId = parseInt(btn.getAttribute("data-inscripcio-id"), 10);
+            const activitatId = parseInt(btn.getAttribute("data-activitat-id"), 10);
+            cancellarInscripcio(inscripcioId, activitatId);
+        });
+
         // =============================================================
-        // 9. CRUD ADMINISTRADOR (CREAR, EDITAR, ELIMINAR, VEURE INSCRITS)
+        // 9. CRUD ADMINISTRADOR
         // =============================================================
         function obrirModalCrear() {
-            document.getElementById('formActivitat').reset();
-            document.getElementById('actId').value = '';
-            document.getElementById('modalActivitatTitol').textContent = 'Crear Nova Activitat';
-            document.getElementById('btnGuardarActivitat').textContent = 'Crear activitat';
-            modalActivitat?.show();
+            document.getElementById("formActivitat").reset();
+            document.getElementById("actId").value = "";
+            document.getElementById("modalActivitatTitol").textContent = "Crear Nova Activitat";
+            document.getElementById("btnGuardarActivitat").textContent = "Crear activitat";
+            if (modalActivitat) modalActivitat.show();
         }
 
         async function obrirModalEditar(id) {
             netejarAlerta();
-            const res = await peticioApi('obtenir_activitat', {
-                metode: 'GET',
-                params: { id }
+            const res = await peticioApi("obtenir_activitat", {
+                metode: "GET",
+                params: { id: id }
             });
 
             if (!res.ok || !res.activitat) {
@@ -924,63 +1584,57 @@
             }
 
             const act = res.activitat;
-            document.getElementById('actId').value = act.id;
-            document.getElementById('actNom').value = act.nom_activitat;
-            document.getElementById('actData').value = act.data_activitat;
-            document.getElementById('actHoraInici').value = act.hora_inici ? act.hora_inici.slice(0, 5) : '';
-            document.getElementById('actHoraFi').value = act.hora_fi ? act.hora_fi.slice(0, 5) : '';
-            document.getElementById('actPlaces').value = act.places_maximes;
-            document.getElementById('actSala').value = act.sala;
+            document.getElementById("actId").value = act.id;
+            document.getElementById("actNom").value = act.nom_activitat;
+            document.getElementById("actData").value = act.data_activitat;
+            document.getElementById("actHoraInici").value = act.hora_inici ? act.hora_inici.slice(0, 5) : "";
+            document.getElementById("actHoraFi").value = act.hora_fi ? act.hora_fi.slice(0, 5) : "";
+            document.getElementById("actPlaces").value = act.places_maximes;
+            document.getElementById("actSala").value = act.sala;
 
-            document.getElementById('modalActivitatTitol').textContent = 'Editar Activitat';
-            document.getElementById('btnGuardarActivitat').textContent = 'Guardar canvis';
-            modalActivitat?.show();
+            document.getElementById("modalActivitatTitol").textContent = "Editar Activitat";
+            document.getElementById("btnGuardarActivitat").textContent = "Guardar canvis";
+            if (modalActivitat) modalActivitat.show();
         }
 
-        document.getElementById('formActivitat').addEventListener('submit', async (e) => {
+        document.getElementById("formActivitat").addEventListener("submit", async function (e) {
             e.preventDefault();
             netejarAlerta();
 
-            const id = document.getElementById('actId').value.trim();
-            const nom_activitat = document.getElementById('actNom').value.trim();
-            const data_activitat = document.getElementById('actData').value.trim();
-            const hora_inici = document.getElementById('actHoraInici').value.trim();
-            const hora_fi = document.getElementById('actHoraFi').value.trim();
-            const placesRaw = document.getElementById('actPlaces').value.trim();
-            const sala = document.getElementById('actSala').value.trim();
+            const id = document.getElementById("actId").value.trim();
+            const nom_activitat = document.getElementById("actNom").value.trim();
+            const data_activitat = document.getElementById("actData").value.trim();
+            const hora_inici = document.getElementById("actHoraInici").value.trim();
+            const hora_fi = document.getElementById("actHoraFi").value.trim();
+            const placesRaw = document.getElementById("actPlaces").value.trim();
+            const sala = document.getElementById("actSala").value.trim();
 
             const errorValidacio = validarFormularioActividad(
-                nom_activitat,
-                data_activitat,
-                hora_inici,
-                hora_fi,
-                placesRaw,
-                sala
+                nom_activitat, data_activitat, hora_inici, hora_fi, placesRaw, sala
             );
             if (errorValidacio) {
                 mostrarAlerta(errorValidacio, false);
                 return;
             }
 
-            const esEdicio = id !== '';
-            const accio = esEdicio ? 'modificar_activitat' : 'crear_activitat';
+            const esEdicio = id !== "";
+            const accio = esEdicio ? "modificar_activitat" : "crear_activitat";
             const dades = {
-                nom_activitat,
-                data_activitat,
-                hora_inici,
-                hora_fi,
+                nom_activitat: nom_activitat,
+                data_activitat: data_activitat,
+                hora_inici: hora_inici,
+                hora_fi: hora_fi,
                 places_maximes: Number(placesRaw),
-                sala
+                sala: sala
             };
             if (esEdicio) {
                 dades.id = parseInt(id, 10);
             }
 
-            const res = await peticioApi(accio, { metode: 'POST', dades });
-
+            const res = await peticioApi(accio, { metode: "POST", dades: dades });
             if (res.ok) {
-                modalActivitat?.hide();
-                mostrarAlerta(res.missatge || 'Operació realitzada correctament.', true);
+                if (modalActivitat) modalActivitat.hide();
+                mostrarAlerta(res.missatge || "Operació realitzada correctament.", true);
                 await carregarActivitats();
             } else {
                 mostrarAlerta(res.missatge || "Error en guardar l'activitat.", false);
@@ -989,20 +1643,20 @@
 
         function confirmarEliminar(id, nomActivitat) {
             estat.idActivitatEliminar = id;
-            document.getElementById('nomActivitatEliminar').textContent = nomActivitat;
-            modalConfirmarEliminacio?.show();
+            document.getElementById("nomActivitatEliminar").textContent = nomActivitat;
+            if (modalConfirmarEliminacio) modalConfirmarEliminacio.show();
         }
 
-        document.getElementById('btnConfirmarEliminar').addEventListener('click', async () => {
+        document.getElementById("btnConfirmarEliminar").addEventListener("click", async function () {
             if (!estat.idActivitatEliminar) return;
             netejarAlerta();
 
-            const res = await peticioApi('eliminar_activitat', {
-                metode: 'POST',
+            const res = await peticioApi("eliminar_activitat", {
+                metode: "POST",
                 dades: { id: estat.idActivitatEliminar }
             });
 
-            modalConfirmarEliminacio?.hide();
+            if (modalConfirmarEliminacio) modalConfirmarEliminacio.hide();
             estat.idActivitatEliminar = null;
 
             if (res.missatge) {
@@ -1014,87 +1668,76 @@
         });
 
         async function veureInscrits(activitatId, nomActivitat) {
-            document.getElementById('modalInscritsTitol').textContent = `Inscrits a ${nomActivitat}`;
-            const cos = document.getElementById('modalInscritsCos');
-            cos.innerHTML = `
-                <div class="text-center py-4 text-muted">
-                    <div class="spinner-border spinner-border-sm me-2" role="status"></div>
-                    Carregant llista d'inscrits...
-                </div>
-            `;
-            modalInscrits?.show();
+            document.getElementById("modalInscritsTitol").textContent = "Inscrits a " + nomActivitat;
+            const cos = document.getElementById("modalInscritsCos");
+            cos.innerHTML =
+                '<div class="text-center py-4 text-muted">' +
+                '<div class="spinner-border spinner-border-sm me-2" role="status"></div>' +
+                "Carregant llista d'inscrits...</div>";
+            if (modalInscrits) modalInscrits.show();
 
-            const res = await peticioApi('veure_inscrits', {
-                metode: 'GET',
+            const res = await peticioApi("veure_inscrits", {
+                metode: "GET",
                 params: { activitat_id: activitatId }
             });
 
             if (!res.ok) {
-                cos.innerHTML = `<div class="alert alert-danger mb-0">${escapeHtml(res.missatge || 'Error en carregar els inscrits.')}</div>`;
+                cos.innerHTML = '<div class="alert alert-danger mb-0">' + escapeHtml(res.missatge || "Error en carregar els inscrits.") + "</div>";
                 return;
             }
 
             const inscrits = res.inscrits || [];
             if (inscrits.length === 0) {
-                cos.innerHTML = `<p class="text-muted text-center my-3">No hi ha cap usuari inscrit en aquesta activitat.</p>`;
+                cos.innerHTML = '<p class="text-muted text-center my-3">No hi ha cap usuari inscrit en aquesta activitat.</p>';
                 return;
             }
 
-            cos.innerHTML = `
-                <div class="table-responsive">
-                    <table class="table table-sm table-striped align-middle mb-0">
-                        <thead>
-                            <tr>
-                                <th>#</th>
-                                <th>Àlies</th>
-                                <th>Correu</th>
-                                <th>Data d'inscripció</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${inscrits.map((u, idx) => `
-                                <tr>
-                                    <td>${idx + 1}</td>
-                                    <td class="fw-semibold">${escapeHtml(u.alies)}</td>
-                                    <td>${escapeHtml(u.correu)}</td>
-                                    <td class="small text-muted">${escapeHtml(u.data_inscripcio)}</td>
-                                </tr>
-                            `).join('')}
-                        </tbody>
-                    </table>
-                </div>
-            `;
+            let rows = "";
+            for (let i = 0; i < inscrits.length; i++) {
+                const u = inscrits[i];
+                rows +=
+                    "<tr>" +
+                    "<td>" + (i + 1) + "</td>" +
+                    '<td class="fw-bold">' + escapeHtml(u.alies) + "</td>" +
+                    "<td>" + escapeHtml(u.correu) + "</td>" +
+                    '<td class="small text-muted">' + escapeHtml(u.data_inscripcio) + "</td>" +
+                    "</tr>";
+            }
+
+            cos.innerHTML =
+                '<div class="table-responsive"><table class="table table-sm table-striped align-middle mb-0">' +
+                "<thead><tr><th>#</th><th>Àlies</th><th>Correu</th><th>Data d'inscripció</th></tr></thead>" +
+                "<tbody>" + rows + "</tbody></table></div>";
         }
 
         // =============================================================
-        // 10. ESDEVENIMENTS DE NAVEGACIÓ I ARRENCA L'APP
+        // 10. NAVEGACIÓ I ARRENCA L'APP
         // =============================================================
-        document.getElementById('tabLogin').addEventListener('click', () => {
+        document.getElementById("tabLogin").addEventListener("click", function () {
             netejarAlerta();
             canviarPestanyaAuth(false);
         });
-        document.getElementById('tabRegistre').addEventListener('click', () => {
+        document.getElementById("tabRegistre").addEventListener("click", function () {
             netejarAlerta();
             canviarPestanyaAuth(true);
         });
-
-        document.getElementById('brandLink').addEventListener('click', (e) => {
+        document.getElementById("brandLink").addEventListener("click", function (e) {
             e.preventDefault();
             mostrarDashboard();
         });
-        document.getElementById('navDashboard').addEventListener('click', mostrarDashboard);
-        document.getElementById('navInscripcions').addEventListener('click', mostrarInscripcions);
-        document.getElementById('btnTornarActivitats').addEventListener('click', mostrarDashboard);
+        document.getElementById("navDashboard").addEventListener("click", mostrarDashboard);
+        document.getElementById("navInscripcions").addEventListener("click", mostrarInscripcions);
+        document.getElementById("btnTornarActivitats").addEventListener("click", mostrarDashboard);
 
-        document.getElementById('btnFiltrarData').addEventListener('click', carregarActivitats);
-        document.getElementById('btnNetejarFiltre').addEventListener('click', () => {
-            document.getElementById('filtreData').value = '';
+        document.getElementById("btnFiltrarData").addEventListener("click", carregarActivitats);
+        document.getElementById("btnNetejarFiltre").addEventListener("click", function () {
+            document.getElementById("filtreData").value = "";
             carregarActivitats();
         });
 
-        document.getElementById('btnObrirCrear').addEventListener('click', obrirModalCrear);
+        document.getElementById("btnObrirCrear").addEventListener("click", obrirModalCrear);
 
-        document.addEventListener('DOMContentLoaded', comprovarSessio);
+        document.addEventListener("DOMContentLoaded", comprovarSessio);
     </script>
 </body>
 </html>
