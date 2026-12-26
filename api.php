@@ -403,3 +403,4 @@ try {
 } catch (Throwable $e) {
     error_log('FitClub Error: ' . $e->getMessage());
     respondre(500, ['ok' => false, 'missatge' => 'Error intern del servidor']);
+}
