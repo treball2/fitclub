@@ -80,9 +80,9 @@
         <div id="alertaContainer"></div>
 
         <!-- =========================================================
-             VISTA 1: LOGIN / REGISTRE (Pública)
+             VISTA 1: LOGIN / REGISTRE (Pública - visible per defecte)
         ========================================================== -->
-        <section id="vistaAuth" class="auth-wrapper d-none">
+        <section id="vistaAuth" class="auth-wrapper">
             <div class="text-center mb-4">
                 <h1 class="fw-bold text-dark">
                     <i class="bi bi-activity text-success"></i> FitClub
@@ -199,3 +199,902 @@
     <!-- =========================================================
          MODAL 1: CREAR / EDITAR ACTIVITAT (Admin)
     ========================================================== -->
+    <div class="modal fade" id="modalActivitat" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title" id="modalActivitatTitol">Crear Nova Activitat</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tancar"></button>
+                </div>
+                <form id="formActivitat" novalidate>
+                    <div class="modal-body">
+                        <input type="hidden" id="actId">
+
+                        <div class="mb-3">
+                            <label for="actNom" class="form-label">Nom de l'activitat *</label>
+                            <input type="text" class="form-control" id="actNom" maxlength="100" placeholder="Ex: Spinning Intens" required>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="actData" class="form-label">Data *</label>
+                                <input type="date" class="form-control" id="actData" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="actPlaces" class="form-label">Places màximes *</label>
+                                <input type="number" class="form-control" id="actPlaces" min="1" step="1" placeholder="Ex: 15" required>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="actHoraInici" class="form-label">Hora d'inici *</label>
+                                <input type="time" class="form-control" id="actHoraInici" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="actHoraFi" class="form-label">Hora de fi (opcional)</label>
+                                <input type="time" class="form-control" id="actHoraFi">
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            <label for="actSala" class="form-label">Sala *</label>
+                            <input type="text" class="form-control" id="actSala" maxlength="50" placeholder="Ex: Sala 1" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel·lar</button>
+                        <button type="submit" class="btn btn-success" id="btnGuardarActivitat">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 2: VEURE INSCRITS D'UNA ACTIVITAT (Admin)
+    ========================================================== -->
+    <div class="modal fade" id="modalInscrits" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title" id="modalInscritsTitol">Usuaris inscrits</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tancar"></button>
+                </div>
+                <div class="modal-body" id="modalInscritsCos"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tancar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 3: CONFIRMACIÓ D'ELIMINACIÓ (Admin)
+    ========================================================== -->
+    <div class="modal fade" id="modalConfirmarEliminacio" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title"><i class="bi bi-exclamation-triangle me-1"></i> Eliminar activitat</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tancar"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-2">Segur que vols eliminar l'activitat <strong id="nomActivitatEliminar"></strong>?</p>
+                    <p class="text-danger small mb-0">
+                        <i class="bi bi-info-circle me-1"></i>
+                        Aquesta acció és irreversible i eliminarà automàticament totes les inscripcions associades.
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel·lar</button>
+                    <button type="button" class="btn btn-danger" id="btnConfirmarEliminar">Sí, eliminar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // =============================================================
+        // 1. ESTAT GLOBAL I INSTÀNCIES DE MODALS
+        // =============================================================
+        const estat = {
+            usuari: null, // { id, alies, rol }
+            vistaActual: 'dashboard', // 'dashboard' | 'inscripcions'
+            idActivitatEliminar: null
+        };
+
+        let modalActivitat = null;
+        let modalInscrits = null;
+        let modalConfirmarEliminacio = null;
+
+        if (typeof bootstrap !== 'undefined') {
+            modalActivitat = new bootstrap.Modal(document.getElementById('modalActivitat'));
+            modalInscrits = new bootstrap.Modal(document.getElementById('modalInscrits'));
+            modalConfirmarEliminacio = new bootstrap.Modal(document.getElementById('modalConfirmarEliminacio'));
+        }
+
+        // =============================================================
+        // 2. VALIDACIONS FITCLUB - FASE II (Seguretat en client)
+        // =============================================================
+        function validarCampoObligatorio(valor) {
+            return valor !== null &&
+                   valor !== undefined &&
+                   String(valor).trim() !== '';
+        }
+
+        function validarAlias(alias) {
+            const valor = String(alias).trim().toUpperCase();
+            const patron = /^[A-Z0-9_]{3,20}$/;
+            return patron.test(valor);
+        }
+
+        function validarCorreo(correo) {
+            const patron = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return patron.test(String(correo).trim());
+        }
+
+        function validarContrasenya(contrasenya) {
+            return String(contrasenya).length >= 8;
+        }
+
+        function validarFecha(fecha) {
+            const patron = /^\d{4}-\d{2}-\d{2}$/;
+            if (!patron.test(String(fecha))) {
+                return false;
+            }
+
+            const [anyo, mes, dia] = String(fecha).split('-').map(Number);
+            const fechaReal = new Date(Date.UTC(anyo, mes - 1, dia));
+
+            return fechaReal.getUTCFullYear() === anyo &&
+                   fechaReal.getUTCMonth() === mes - 1 &&
+                   fechaReal.getUTCDate() === dia;
+        }
+
+        function validarHora(hora) {
+            const patron = /^([01]\d|2[0-3]):[0-5]\d$/;
+            return patron.test(String(hora));
+        }
+
+        function validarOrdenHoras(horaInicio, horaFin) {
+            if (!validarHora(horaInicio) || !validarHora(horaFin)) {
+                return false;
+            }
+
+            const [hora1, minuto1] = String(horaInicio).split(':').map(Number);
+            const [hora2, minuto2] = String(horaFin).split(':').map(Number);
+
+            const inicio = hora1 * 60 + minuto1;
+            const fin = hora2 * 60 + minuto2;
+
+            return fin > inicio;
+        }
+
+        function validarPlazas(plazas) {
+            const texto = String(plazas).trim();
+            const numero = Number(texto);
+            return texto !== '' && Number.isInteger(numero) && numero > 0;
+        }
+
+        function validarFormularioRegistro(alies, correo, contrasenya) {
+            if (!validarCampoObligatorio(alies) ||
+                !validarCampoObligatorio(correo) ||
+                !validarCampoObligatorio(contrasenya)) {
+                return 'Tots els camps són obligatoris.';
+            }
+            if (!validarAlias(alies)) {
+                return "L'àlies ha de tenir entre 3 i 20 caràcters: lletres, números o guió baix.";
+            }
+            if (!validarCorreo(correo)) {
+                return 'El format del correu electrònic no és vàlid.';
+            }
+            if (!validarContrasenya(contrasenya)) {
+                return 'La contrasenya ha de tenir almenys 8 caràcters.';
+            }
+            return null;
+        }
+
+        function validarFormularioActividad(nombre, fecha, horaInicio, horaFin, plazas, sala) {
+            if (!validarCampoObligatorio(nombre) ||
+                !validarCampoObligatorio(fecha) ||
+                !validarCampoObligatorio(horaInicio) ||
+                !validarCampoObligatorio(plazas) ||
+                !validarCampoObligatorio(sala)) {
+                return 'Hi ha camps obligatoris sense completar.';
+            }
+            if (!validarFecha(fecha)) {
+                return 'La data ha de tenir format YYYY-MM-DD i ser vàlida.';
+            }
+            if (!validarHora(horaInicio)) {
+                return "L'hora d'inici ha de tenir format HH:MM.";
+            }
+            if (horaFin !== null && String(horaFin).trim() !== '') {
+                if (!validarHora(horaFin)) {
+                    return "L'hora de fi ha de tenir format HH:MM.";
+                }
+                if (!validarOrdenHoras(horaInicio, horaFin)) {
+                    return "L'hora de fi ha de ser posterior a l'hora d'inici.";
+                }
+            }
+            if (!validarPlazas(plazas)) {
+                return 'El nombre de places ha de ser un número enter superior a 0.';
+            }
+            return null;
+        }
+
+        // =============================================================
+        // 3. UTILITATS (XSS, ALERTES, FORMAT D'HORES)
+        // =============================================================
+        function escapeHtml(text) {
+            if (text === null || text === undefined) return '';
+            return String(text)
+                .replace(/&/g, '&')
+                .replace(/</g, '<')
+                .replace(/>/g, '>')
+                .replace(/"/g, '"')
+                .replace(/'/g, ''');
+        }
+
+        function mostrarAlerta(missatge, esExit = true) {
+            if (!missatge) return;
+            const tipus = esExit ? 'alert-success' : 'alert-danger';
+            const icona = esExit ? 'bi-check-circle-fill' : 'bi-exclamation-octagon-fill';
+            const contenidor = document.getElementById('alertaContainer');
+
+            contenidor.innerHTML = `
+                <div class="alert ${tipus} alert-dismissible fade show shadow-sm d-flex align-items-center" role="alert">
+                    <i class="bi ${icona} me-2"></i>
+                    <div>${escapeHtml(missatge)}</div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tancar"></button>
+                </div>
+            `;
+        }
+
+        function netejarAlerta() {
+            document.getElementById('alertaContainer').innerHTML = '';
+        }
+
+        function formatarFranjaHoraria(horaInici, horaFi) {
+            const inici = horaInici ? String(horaInici).slice(0, 5) : '--:--';
+            if (horaFi !== null && horaFi !== undefined && String(horaFi).trim() !== '') {
+                return `${inici} - ${String(horaFi).slice(0, 5)}`;
+            }
+            return inici;
+        }
+
+        // =============================================================
+        // 4. HELPER DE PETICIONS FETCH A api.php
+        // =============================================================
+        async function peticioApi(accio, { metode = 'GET', dades = null, params = {} } = {}) {
+            const query = new URLSearchParams({ accio, ...params });
+            const opcions = {
+                method: metode,
+                credentials: 'same-origin',
+                headers: {}
+            };
+
+            if (metode === 'POST' || metode === 'PUT' || metode === 'DELETE') {
+                opcions.headers['Content-Type'] = 'application/json';
+                opcions.body = JSON.stringify(dades ?? {});
+            }
+
+            try {
+                const resposta = await fetch(`api.php?${query.toString()}`, opcions);
+                const text = await resposta.text();
+
+                let json = null;
+                try {
+                    json = JSON.parse(text);
+                } catch {
+                    json = { ok: false, missatge: 'Resposta no vàlida del servidor' };
+                }
+
+                // Gestió global de sessió caducada o no autoritzada (401)
+                if (resposta.status === 401 && accio !== 'login') {
+                    estat.usuari = null;
+                    mostrarVistaAuth();
+                    mostrarAlerta(json.missatge || 'Sessió caducada. Inicia sessió de nou.', false);
+                }
+
+                return { status: resposta.status, ...json };
+            } catch (error) {
+                mostrarAlerta('Error de connexió amb el servidor: ' + error.message, false);
+                return { status: 0, ok: false, missatge: error.message };
+            }
+        }
+
+        // =============================================================
+        // 5. CONTROL DE VISTES SPA
+        // =============================================================
+        function mostrarVistaAuth(mostrarRegistre = false) {
+            document.getElementById('navbarApp').classList.add('d-none');
+            document.getElementById('vistaDashboard').classList.add('d-none');
+            document.getElementById('vistaInscripcions').classList.add('d-none');
+            document.getElementById('vistaAuth').classList.remove('d-none');
+            canviarPestanyaAuth(mostrarRegistre);
+        }
+
+        function canviarPestanyaAuth(esRegistre) {
+            document.getElementById('tabLogin').classList.toggle('active', !esRegistre);
+            document.getElementById('tabRegistre').classList.toggle('active', esRegistre);
+            document.getElementById('formLogin').classList.toggle('d-none', esRegistre);
+            document.getElementById('formRegistre').classList.toggle('d-none', !esRegistre);
+        }
+
+        function actualitzarNavbar() {
+            const esAdmin = estat.usuari?.rol === 'admin';
+            document.getElementById('navbarApp').classList.remove('d-none');
+            document.getElementById('usuariAlies').textContent = estat.usuari.alies;
+
+            const badge = document.getElementById('usuariRolBadge');
+            badge.textContent = estat.usuari.rol;
+            badge.className = `badge badge-rol ms-1 ${esAdmin ? 'bg-warning text-dark' : 'bg-info text-dark'}`;
+
+            document.getElementById('btnObrirCrear').classList.toggle('d-none', !esAdmin);
+        }
+
+        async function mostrarDashboard() {
+            estat.vistaActual = 'dashboard';
+            actualitzarNavbar();
+
+            document.getElementById('vistaAuth').classList.add('d-none');
+            document.getElementById('vistaInscripcions').classList.add('d-none');
+            document.getElementById('vistaDashboard').classList.remove('d-none');
+
+            document.getElementById('navDashboard').classList.add('active');
+            document.getElementById('navInscripcions').classList.remove('active');
+
+            await carregarActivitats();
+        }
+
+        async function mostrarInscripcions() {
+            estat.vistaActual = 'inscripcions';
+            actualitzarNavbar();
+
+            document.getElementById('vistaAuth').classList.add('d-none');
+            document.getElementById('vistaDashboard').classList.add('d-none');
+            document.getElementById('vistaInscripcions').classList.remove('d-none');
+
+            document.getElementById('navDashboard').classList.remove('active');
+            document.getElementById('navInscripcions').classList.add('active');
+
+            await carregarLesMevesInscripcions();
+        }
+
+        // =============================================================
+        // 6. AUTENTICACIÓ (SESSIÓ, LOGIN, REGISTRE, LOGOUT)
+        // =============================================================
+        async function comprovarSessio() {
+            if (window.location.protocol === 'file:') {
+                mostrarVistaAuth(false);
+                mostrarAlerta(
+                    "Estàs obrint index.html directament des de l'ordinador (file://). Per connectar amb api.php, obre'l des d'un servidor PHP (XAMPP/Laragon o InfinityFree).",
+                    false
+                );
+                return;
+            }
+
+            const res = await peticioApi('sessio', { metode: 'GET' });
+            if (res.ok && res.logat) {
+                estat.usuari = { id: res.id, alies: res.alies, rol: res.rol };
+                await mostrarDashboard();
+            } else {
+                estat.usuari = null;
+                mostrarVistaAuth(false);
+            }
+        }
+
+        document.getElementById('formLogin').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            netejarAlerta();
+
+            const usuari = document.getElementById('loginUsuari').value.trim();
+            const contrasenya = document.getElementById('loginContrasenya').value;
+
+            if (!validarCampoObligatorio(usuari) || !validarCampoObligatorio(contrasenya)) {
+                mostrarAlerta('Cal introduir usuari i contrasenya.', false);
+                return;
+            }
+
+            const res = await peticioApi('login', {
+                metode: 'POST',
+                dades: { usuari, contrasenya }
+            });
+
+            if (res.ok) {
+                estat.usuari = { id: res.id, alies: res.alies, rol: res.rol };
+                e.target.reset();
+                mostrarAlerta(`Benvingut/da, ${res.alies}!`, true);
+                await mostrarDashboard();
+            } else {
+                mostrarAlerta(res.missatge || "No s'ha pogut iniciar sessió.", false);
+            }
+        });
+
+        document.getElementById('formRegistre').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            netejarAlerta();
+
+            const alies = document.getElementById('regAlies').value.trim();
+            const correu = document.getElementById('regCorreu').value.trim();
+            const contrasenya = document.getElementById('regContrasenya').value;
+
+            const errorValidacio = validarFormularioRegistro(alies, correu, contrasenya);
+            if (errorValidacio) {
+                mostrarAlerta(errorValidacio, false);
+                return;
+            }
+
+            const res = await peticioApi('registre', {
+                metode: 'POST',
+                dades: { alies, correu, contrasenya }
+            });
+
+            if (res.ok) {
+                e.target.reset();
+                canviarPestanyaAuth(false);
+                document.getElementById('loginUsuari').value = alies.toUpperCase();
+                mostrarAlerta(res.missatge || 'Compte creat correctament. Ja pots iniciar sessió.', true);
+            } else {
+                mostrarAlerta(res.missatge || 'Error en crear el compte.', false);
+            }
+        });
+
+        document.getElementById('btnLogout').addEventListener('click', async () => {
+            netejarAlerta();
+            const res = await peticioApi('logout', { metode: 'POST', dades: {} });
+            estat.usuari = null;
+            document.getElementById('filtreData').value = '';
+            mostrarVistaAuth(false);
+            if (res.missatge) {
+                mostrarAlerta(res.missatge, res.ok);
+            }
+        });
+
+        // =============================================================
+        // 7. ACTIVITATS I INSCRIPCIONS (DASHBOARD)
+        // =============================================================
+        async function carregarActivitats() {
+            const dataFiltre = document.getElementById('filtreData').value.trim();
+            if (dataFiltre !== '' && !validarFecha(dataFiltre)) {
+                mostrarAlerta('La data del filtre ha de tenir format YYYY-MM-DD i ser vàlida.', false);
+                return;
+            }
+
+            const grid = document.getElementById('gridActivitats');
+            grid.innerHTML = `
+                <div class="col-12 text-center py-5 text-muted">
+                    <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+                    Carregant activitats...
+                </div>
+            `;
+
+            const params = dataFiltre ? { data: dataFiltre } : {};
+            const res = await peticioApi('llistar_activitats', { metode: 'GET', params });
+
+            if (!res.ok) {
+                grid.innerHTML = '';
+                if (res.status !== 401) {
+                    mostrarAlerta(res.missatge || 'Error en carregar les activitats.', false);
+                }
+                return;
+            }
+
+            pintarActivitats(res.activitats || []);
+        }
+
+        function pintarActivitats(activitats) {
+            const grid = document.getElementById('gridActivitats');
+            const esAdmin = estat.usuari?.rol === 'admin';
+
+            if (activitats.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-12">
+                        <div class="alert alert-secondary text-center mb-0">
+                            <i class="bi bi-calendar-x me-1"></i>
+                            No s'han trobat activitats disponibles.
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = activitats.map((act) => {
+                const percentatge = act.places_maximes > 0
+                    ? Math.min(100, Math.round((act.places_ocupades / act.places_maximes) * 100))
+                    : 100;
+                const barraColor = act.places_lliures === 0
+                    ? 'bg-danger'
+                    : (percentatge >= 75 ? 'bg-warning' : 'bg-success');
+
+                let botoInscripcio = '';
+                if (act.inscrit) {
+                    botoInscripcio = `
+                        <button class="btn btn-outline-danger btn-sm w-100"
+                            onclick="cancellarInscripcio(${act.inscripcio_id}, ${act.id})">
+                            <i class="bi bi-x-circle me-1"></i> Cancel·lar inscripció
+                        </button>
+                    `;
+                } else if (act.places_lliures > 0) {
+                    botoInscripcio = `
+                        <button class="btn btn-primary btn-sm w-100"
+                            onclick="inscriureActivitat(${act.id})">
+                            <i class="bi bi-check2-circle me-1"></i> Inscriure'm
+                        </button>
+                    `;
+                } else {
+                    botoInscripcio = `
+                        <button class="btn btn-secondary btn-sm w-100" disabled>
+                            <i class="bi bi-lock-fill me-1"></i> Aforament complet
+                        </button>
+                    `;
+                }
+
+                const botonsAdmin = esAdmin ? `
+                    <div class="d-flex gap-2 mt-2 pt-2 border-top">
+                        <button class="btn btn-outline-info btn-sm flex-fill"
+                            onclick="veureInscrits(${act.id}, '${escapeHtml(act.nom_activitat).replace(/'/g, "\\'")}')">
+                            <i class="bi bi-people"></i> Inscrits
+                        </button>
+                        <button class="btn btn-outline-warning btn-sm flex-fill"
+                            onclick="obrirModalEditar(${act.id})">
+                            <i class="bi bi-pencil"></i> Editar
+                        </button>
+                        <button class="btn btn-outline-danger btn-sm flex-fill"
+                            onclick="confirmarEliminar(${act.id}, '${escapeHtml(act.nom_activitat).replace(/'/g, "\\'")}')">
+                            <i class="bi bi-trash"></i> Eliminar
+                        </button>
+                    </div>
+                ` : '';
+
+                return `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card card-activitat shadow-sm h-100">
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="card-title fw-bold mb-0">${escapeHtml(act.nom_activitat)}</h5>
+                                    ${act.inscrit ? '<span class="badge bg-success-subtle text-success border border-success-subtle">Inscrit/a</span>' : ''}
+                                </div>
+
+                                <ul class="list-unstyled small text-muted mb-3">
+                                    <li class="mb-1">
+                                        <i class="bi bi-calendar-event me-2 text-dark"></i>
+                                        ${escapeHtml(act.data_activitat)}
+                                    </li>
+                                    <li class="mb-1">
+                                        <i class="bi bi-clock me-2 text-dark"></i>
+                                        ${escapeHtml(formatarFranjaHoraria(act.hora_inici, act.hora_fi))}
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-geo-alt me-2 text-dark"></i>
+                                        ${escapeHtml(act.sala)}
+                                    </li>
+                                </ul>
+
+                                <!-- Comptador de places -->
+                                <div class="mt-auto">
+                                    <div class="d-flex justify-content-between small mb-1">
+                                        <span>Places: <strong>${act.places_ocupades} / ${act.places_maximes}</strong></span>
+                                        <span class="${act.places_lliures === 0 ? 'text-danger fw-semibold' : 'text-success fw-semibold'}">
+                                            ${act.places_lliures} lliures
+                                        </span>
+                                    </div>
+                                    <div class="progress mb-3" style="height: 8px;">
+                                        <div class="progress-bar ${barraColor}" role="progressbar"
+                                             style="width: ${percentatge}%"
+                                             aria-valuenow="${percentatge}" aria-valuemin="0" aria-valuemax="100">
+                                        </div>
+                                    </div>
+
+                                    ${botoInscripcio}
+                                    ${botonsAdmin}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function inscriureActivitat(activitatId) {
+            netejarAlerta();
+            const res = await peticioApi('inscriure', {
+                metode: 'POST',
+                dades: { activitat_id: activitatId }
+            });
+
+            if (res.missatge) {
+                mostrarAlerta(res.missatge, res.ok);
+            }
+            if (res.ok) {
+                await carregarActivitats();
+            }
+        }
+
+        async function cancellarInscripcio(inscripcioId, activitatId = null) {
+            netejarAlerta();
+            const dades = inscripcioId ? { inscripcio_id: inscripcioId } : { activitat_id: activitatId };
+            const res = await peticioApi('cancellar_inscripcio', {
+                metode: 'POST',
+                dades
+            });
+
+            if (res.missatge) {
+                mostrarAlerta(res.missatge, res.ok);
+            }
+            if (res.ok) {
+                if (estat.vistaActual === 'inscripcions') {
+                    await carregarLesMevesInscripcions();
+                } else {
+                    await carregarActivitats();
+                }
+            }
+        }
+
+        // =============================================================
+        // 8. VISTA LES MEVES INSCRIPCIONS
+        // =============================================================
+        async function carregarLesMevesInscripcions() {
+            const contenidor = document.getElementById('contenidorInscripcions');
+            contenidor.innerHTML = `
+                <div class="text-center py-5 text-muted">
+                    <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+                    Carregant les teves inscripcions...
+                </div>
+            `;
+
+            const res = await peticioApi('les_meves_inscripcions', { metode: 'GET' });
+            if (!res.ok) {
+                contenidor.innerHTML = '';
+                if (res.status !== 401) {
+                    mostrarAlerta(res.missatge || 'Error en carregar les inscripcions.', false);
+                }
+                return;
+            }
+
+            const llista = res.inscripcions || [];
+            if (llista.length === 0) {
+                contenidor.innerHTML = `
+                    <div class="p-4 text-center text-muted">
+                        <i class="bi bi-calendar2-minus fs-3 d-block mb-2"></i>
+                        Encara no estàs inscrit/a a cap activitat.
+                    </div>
+                `;
+                return;
+            }
+
+            contenidor.innerHTML = `
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Activitat</th>
+                            <th>Data</th>
+                            <th>Horari</th>
+                            <th>Sala</th>
+                            <th>Data inscripció</th>
+                            <th class="text-end">Acció</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${llista.map((ins) => `
+                            <tr>
+                                <td class="fw-semibold">${escapeHtml(ins.nom_activitat)}</td>
+                                <td>${escapeHtml(ins.data_activitat)}</td>
+                                <td>${escapeHtml(formatarFranjaHoraria(ins.hora_inici, ins.hora_fi))}</td>
+                                <td>${escapeHtml(ins.sala)}</td>
+                                <td class="small text-muted">${escapeHtml(ins.data_inscripcio)}</td>
+                                <td class="text-end">
+                                    <button class="btn btn-outline-danger btn-sm"
+                                        onclick="cancellarInscripcio(${ins.inscripcio_id}, ${ins.activitat_id})">
+                                        <i class="bi bi-x-circle me-1"></i> Cancel·lar
+                                    </button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // =============================================================
+        // 9. CRUD ADMINISTRADOR (CREAR, EDITAR, ELIMINAR, VEURE INSCRITS)
+        // =============================================================
+        function obrirModalCrear() {
+            document.getElementById('formActivitat').reset();
+            document.getElementById('actId').value = '';
+            document.getElementById('modalActivitatTitol').textContent = 'Crear Nova Activitat';
+            document.getElementById('btnGuardarActivitat').textContent = 'Crear activitat';
+            modalActivitat?.show();
+        }
+
+        async function obrirModalEditar(id) {
+            netejarAlerta();
+            const res = await peticioApi('obtenir_activitat', {
+                metode: 'GET',
+                params: { id }
+            });
+
+            if (!res.ok || !res.activitat) {
+                mostrarAlerta(res.missatge || "No s'ha pogut carregar l'activitat.", false);
+                return;
+            }
+
+            const act = res.activitat;
+            document.getElementById('actId').value = act.id;
+            document.getElementById('actNom').value = act.nom_activitat;
+            document.getElementById('actData').value = act.data_activitat;
+            document.getElementById('actHoraInici').value = act.hora_inici ? act.hora_inici.slice(0, 5) : '';
+            document.getElementById('actHoraFi').value = act.hora_fi ? act.hora_fi.slice(0, 5) : '';
+            document.getElementById('actPlaces').value = act.places_maximes;
+            document.getElementById('actSala').value = act.sala;
+
+            document.getElementById('modalActivitatTitol').textContent = 'Editar Activitat';
+            document.getElementById('btnGuardarActivitat').textContent = 'Guardar canvis';
+            modalActivitat?.show();
+        }
+
+        document.getElementById('formActivitat').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            netejarAlerta();
+
+            const id = document.getElementById('actId').value.trim();
+            const nom_activitat = document.getElementById('actNom').value.trim();
+            const data_activitat = document.getElementById('actData').value.trim();
+            const hora_inici = document.getElementById('actHoraInici').value.trim();
+            const hora_fi = document.getElementById('actHoraFi').value.trim();
+            const placesRaw = document.getElementById('actPlaces').value.trim();
+            const sala = document.getElementById('actSala').value.trim();
+
+            const errorValidacio = validarFormularioActividad(
+                nom_activitat,
+                data_activitat,
+                hora_inici,
+                hora_fi,
+                placesRaw,
+                sala
+            );
+            if (errorValidacio) {
+                mostrarAlerta(errorValidacio, false);
+                return;
+            }
+
+            const esEdicio = id !== '';
+            const accio = esEdicio ? 'modificar_activitat' : 'crear_activitat';
+            const dades = {
+                nom_activitat,
+                data_activitat,
+                hora_inici,
+                hora_fi,
+                places_maximes: Number(placesRaw),
+                sala
+            };
+            if (esEdicio) {
+                dades.id = parseInt(id, 10);
+            }
+
+            const res = await peticioApi(accio, { metode: 'POST', dades });
+
+            if (res.ok) {
+                modalActivitat?.hide();
+                mostrarAlerta(res.missatge || 'Operació realitzada correctament.', true);
+                await carregarActivitats();
+            } else {
+                mostrarAlerta(res.missatge || "Error en guardar l'activitat.", false);
+            }
+        });
+
+        function confirmarEliminar(id, nomActivitat) {
+            estat.idActivitatEliminar = id;
+            document.getElementById('nomActivitatEliminar').textContent = nomActivitat;
+            modalConfirmarEliminacio?.show();
+        }
+
+        document.getElementById('btnConfirmarEliminar').addEventListener('click', async () => {
+            if (!estat.idActivitatEliminar) return;
+            netejarAlerta();
+
+            const res = await peticioApi('eliminar_activitat', {
+                metode: 'POST',
+                dades: { id: estat.idActivitatEliminar }
+            });
+
+            modalConfirmarEliminacio?.hide();
+            estat.idActivitatEliminar = null;
+
+            if (res.missatge) {
+                mostrarAlerta(res.missatge, res.ok);
+            }
+            if (res.ok) {
+                await carregarActivitats();
+            }
+        });
+
+        async function veureInscrits(activitatId, nomActivitat) {
+            document.getElementById('modalInscritsTitol').textContent = `Inscrits a ${nomActivitat}`;
+            const cos = document.getElementById('modalInscritsCos');
+            cos.innerHTML = `
+                <div class="text-center py-4 text-muted">
+                    <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+                    Carregant llista d'inscrits...
+                </div>
+            `;
+            modalInscrits?.show();
+
+            const res = await peticioApi('veure_inscrits', {
+                metode: 'GET',
+                params: { activitat_id: activitatId }
+            });
+
+            if (!res.ok) {
+                cos.innerHTML = `<div class="alert alert-danger mb-0">${escapeHtml(res.missatge || 'Error en carregar els inscrits.')}</div>`;
+                return;
+            }
+
+            const inscrits = res.inscrits || [];
+            if (inscrits.length === 0) {
+                cos.innerHTML = `<p class="text-muted text-center my-3">No hi ha cap usuari inscrit en aquesta activitat.</p>`;
+                return;
+            }
+
+            cos.innerHTML = `
+                <div class="table-responsive">
+                    <table class="table table-sm table-striped align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Àlies</th>
+                                <th>Correu</th>
+                                <th>Data d'inscripció</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${inscrits.map((u, idx) => `
+                                <tr>
+                                    <td>${idx + 1}</td>
+                                    <td class="fw-semibold">${escapeHtml(u.alies)}</td>
+                                    <td>${escapeHtml(u.correu)}</td>
+                                    <td class="small text-muted">${escapeHtml(u.data_inscripcio)}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        // =============================================================
+        // 10. ESDEVENIMENTS DE NAVEGACIÓ I ARRENCA L'APP
+        // =============================================================
+        document.getElementById('tabLogin').addEventListener('click', () => {
+            netejarAlerta();
+            canviarPestanyaAuth(false);
+        });
+        document.getElementById('tabRegistre').addEventListener('click', () => {
+            netejarAlerta();
+            canviarPestanyaAuth(true);
+        });
+
+        document.getElementById('brandLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            mostrarDashboard();
+        });
+        document.getElementById('navDashboard').addEventListener('click', mostrarDashboard);
+        document.getElementById('navInscripcions').addEventListener('click', mostrarInscripcions);
+        document.getElementById('btnTornarActivitats').addEventListener('click', mostrarDashboard);
+
+        document.getElementById('btnFiltrarData').addEventListener('click', carregarActivitats);
+        document.getElementById('btnNetejarFiltre').addEventListener('click', () => {
+            document.getElementById('filtreData').value = '';
+            carregarActivitats();
+        });
+
+        document.getElementById('btnObrirCrear').addEventListener('click', obrirModalCrear);
+
+        document.addEventListener('DOMContentLoaded', comprovarSessio);
+    </script>
+</body>
+</html>
