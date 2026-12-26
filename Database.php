@@ -1,22 +1,37 @@
 <?php
-class Database {
-    private $host = "sql312.infinityfree.com";
-    private $db_name = "if0_43084732_fitclub";
-    private $username = "if0_43084732";
-    private $password = "wordpress121212";
-    private $conn;
+class Database
+{
+    private static ?PDO $conn = null;
 
-    public function getConnection() {
-        $this->conn = null;
-        try {
-            $dsn = "mysql:host=" . $this->host . ";dbname=" . $this->db_name . ";charset=utf8mb4";
-            $this->conn = new PDO($dsn, $this->username, $this->password);
-            $this->conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-            $this->conn->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-        } catch (PDOException $e) {
-            return null;
+    public function getConnection(): PDO
+    {
+        if (self::$conn !== null) {
+            return self::$conn;
         }
-        return $this->conn;
+
+        $configPath = __DIR__ . '/config.php';
+        if (!file_exists($configPath)) {
+            throw new RuntimeException('Falta el fitxer de configuració config.php');
+        }
+
+        $config = require $configPath;
+        if (!is_array($config)) {
+            throw new RuntimeException('El fitxer config.php no té un format vàlid');
+        }
+
+        $host = (string)($config['db_host'] ?? '');
+        $dbName = (string)($config['db_name'] ?? '');
+        $username = (string)($config['db_user'] ?? '');
+        $password = (string)($config['db_pass'] ?? '');
+
+        $dsn = "mysql:host={$host};dbname={$dbName};charset=utf8mb4";
+
+        self::$conn = new PDO($dsn, $username, $password, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false,
+        ]);
+
+        return self::$conn;
     }
 }
-?>
