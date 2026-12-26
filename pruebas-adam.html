@@ -1,0 +1,130 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pruebas FitClub</title>
+</head>
+
+<body>
+
+    <h1>Pruebas de autenticación FitClub</h1>
+
+    <h2>Registro</h2>
+
+    <input id="alies" type="text" placeholder="Alias">
+    <input id="correu" type="email" placeholder="Correo">
+    <input id="contrasenyaReg" type="password" placeholder="Contraseña">
+
+    <button onclick="registrar()">Registrar usuario</button>
+
+    <hr>
+
+    <h2>Inicio de sesión</h2>
+
+    <input id="usuari" type="text" placeholder="Alias o correo">
+    <input id="contrasenyaLogin" type="password" placeholder="Contraseña">
+
+    <button onclick="login()">Iniciar sesión</button>
+
+    <hr>
+
+    <h2>Gestión de sesión</h2>
+
+    <button onclick="consultarSesion()">Consultar sesión</button>
+    <button onclick="logout()">Cerrar sesión</button>
+
+    <h2>Resultado:</h2>
+
+    <pre id="resultado">Esperando una acción...</pre>
+
+    <script>
+
+        async function enviar(accion, datos = {}, metodo = 'POST') {
+
+            const resultado = document.getElementById('resultado');
+
+            resultado.textContent = 'Enviando petición...';
+
+            try {
+
+                const opciones = {
+                    method: metodo,
+                    credentials: 'same-origin',
+                    headers: {}
+                };
+
+                if (metodo === 'POST' || metodo === 'PUT') {
+                    opciones.headers['Content-Type'] = 'application/json';
+                    opciones.body = JSON.stringify(datos);
+                }
+
+                const respuesta = await fetch(
+                    'api.php?accio=' + encodeURIComponent(accion),
+                    opciones
+                );
+
+                const texto = await respuesta.text();
+
+                let respuestaJSON;
+
+                try {
+                    respuestaJSON = JSON.parse(texto);
+                } catch {
+                    respuestaJSON = null;
+                }
+
+                resultado.textContent =
+                    'Acción: ' + accion +
+                    '\nMétodo: ' + metodo +
+                    '\nCódigo HTTP: ' + respuesta.status +
+                    '\n\n' + (respuestaJSON
+                        ? JSON.stringify(respuestaJSON, null, 2)
+                        : texto);
+
+            } catch (error) {
+
+                resultado.textContent =
+                    'Error de conexión: ' + error.message;
+
+            }
+        }
+
+        function registrar() {
+
+            enviar('registre', {
+                alies: document.getElementById('alies').value,
+                correu: document.getElementById('correu').value,
+                contrasenya: document.getElementById('contrasenyaReg').value
+            }, 'POST');
+
+        }
+
+        function login() {
+
+            enviar('login', {
+                usuari: document.getElementById('usuari').value,
+                contrasenya: document.getElementById('contrasenyaLogin').value
+            }, 'POST');
+
+        }
+
+        function consultarSesion() {
+
+            enviar('sessio', {}, 'GET');
+
+        }
+
+        function logout() {
+
+            enviar('logout', {}, 'POST');
+
+        }
+
+    </script>
+
+</body>
+</html>
+```
